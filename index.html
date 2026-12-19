@@ -1,0 +1,2182 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f1e4">
+<title>التفاضل والتكامل — تالتة ثانوي · شرح متحرك</title>
+<style>:root{
+  --bg:#f7f1e4; --bg2:#fffdf7; --ink:#1f2b30; --ink2:#4c5b60; --line:#e3d8c3;
+  --gold:#c08b2e; --gold-l:#f0dfb6; --terra:#b0521d; --teal:#1c6a66; --teal-l:#d8ebe8;
+  --red:#a3341f; --green:#2f7a46; --shadow:0 2px 10px rgba(70,50,20,.09);
+  --r:16px; --r-sm:12px;
+  /* مقياس المسافات: مضاعفات 4 */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s7:32px; --s8:40px;
+  --nav-h:76px;
+  --int:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 22'%3E%3Cpath d='M8.6 3.1C6.9 1.5 5.3 3.1 5.3 6.4V15.6C5.3 18.9 3.7 20.5 1.9 18.9' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Noto Sans Arabic','Cairo','Segoe UI',Tahoma,Arial,sans-serif;
+  font-size:16px; line-height:1.9; -webkit-text-size-adjust:100%;
+}
+body.dark{--bg:#161d20;--bg2:#1f282c;--ink:#eef1ef;--ink2:#a9b6b6;--line:#33403f;--gold-l:#3a3323;--teal-l:#1b3330;--shadow:0 2px 10px rgba(0,0,0,.4)}
+.wrap{max-width:760px;margin:0 auto;padding:0 var(--s4) calc(var(--nav-h) + var(--s7) + env(safe-area-inset-bottom))}
+
+/* ============ header ============ */
+header.top{background:var(--bg);border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:var(--s3) var(--s4);display:flex;align-items:center;gap:var(--s3)}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--ink);color:var(--gold-l);display:grid;place-items:center;font-weight:700;font-size:18px;flex:0 0 auto}
+.brand b{display:block;font-size:15px;line-height:1.4}
+.brand span{display:block;font-size:11.5px;color:var(--ink2);line-height:1.5;margin-top:2px}
+.top-btns{margin-inline-start:auto;display:flex;gap:var(--s2)}
+.iconbtn{border:1px solid var(--line);background:var(--bg2);color:var(--ink);width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:15px;cursor:pointer;padding:0}
+.iconbtn:active{transform:scale(.94)}
+
+/* chapter rail: صفّان — وحدات ثم دروس الوحدة */
+.rail{max-width:760px;margin:0 auto;padding:0 var(--s4) var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
+.railrow{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.chip{flex:0 1 auto;border:1px solid var(--line);background:var(--bg2);color:var(--ink2);border-radius:999px;padding:6px 11px;font-size:12.5px;line-height:1.5;cursor:pointer;font-family:inherit;white-space:normal;text-align:center;max-width:100%}
+.chip b{color:var(--gold);font-weight:700;margin-inline-end:4px;font-variant-numeric:tabular-nums}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.on b{color:var(--gold-l)}
+.chip.unit{font-size:12.5px;padding:6px 12px;color:var(--ink2)}
+.railsteps{gap:6px}
+.railsteps .chip{font-size:11.5px;padding:5px 8px;letter-spacing:-.1px}
+.chip.unit.on{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* ============ lesson ============ */
+.lesson{animation:fade .28s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.lhead{padding:var(--s6) 0 0}
+.kicker{font-size:12px;color:var(--gold);font-weight:700;line-height:1.6}
+h1{font-size:25px;line-height:1.45;margin:var(--s1) 0 var(--s2);font-weight:800}
+.lmeta{font-size:13px;color:var(--ink2);line-height:1.7}
+.idea{background:var(--teal-l);border-inline-start:4px solid var(--teal);border-radius:var(--r-sm);padding:var(--s3) var(--s4);margin:var(--s4) 0 0;font-size:15px;line-height:1.95}
+.idea b{color:var(--teal)}
+
+/* stage */
+.stagewrap{margin:var(--s5) 0 0;border-radius:var(--r);overflow:hidden;background:var(--bg2);border:1px solid var(--line);box-shadow:var(--shadow)}
+.stagetop{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s4);font-size:12.5px;color:var(--ink2);line-height:1.6}
+.stagetop .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);flex:0 0 auto}
+.stagetop #stitle{flex:1 1 auto;min-width:0}
+.cvbox{padding:var(--s3) var(--s3) var(--s3)}
+canvas{display:block;width:100%;height:auto;touch-action:none;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r-sm)}
+.livebar{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);align-items:baseline;padding:var(--s3) var(--s4);border-top:1px solid var(--line);background:var(--bg);font-size:12.5px;color:var(--ink2);line-height:1.7}
+.livebar .lbl{font-weight:700;color:var(--ink2)}
+.livebar .lv{font-weight:700;color:var(--teal);font-variant-numeric:tabular-nums;font-size:13px}
+.cap{padding:var(--s3) var(--s4);font-size:14px;line-height:1.95;border-top:1px solid var(--line);background:var(--bg2);min-height:56px}
+.cap em{font-style:normal;color:var(--terra);font-weight:700}
+.ctrls{display:grid;gap:var(--s3);padding:var(--s3) var(--s4) var(--s4);border-top:1px solid var(--line)}
+.cbar{display:flex;align-items:center;gap:var(--s2)}
+.play{width:40px;height:40px;border-radius:50%;border:none;background:var(--ink);color:#fff;font-size:15px;display:grid;place-items:center;cursor:pointer;flex:0 0 auto;padding:0}
+.play:active{transform:scale(.93)}
+.csliders{display:grid;gap:var(--s2)}
+.slab{display:grid;grid-template-columns:1fr auto;grid-template-areas:"nm vl" "rg rg";gap:var(--s1) var(--s3);align-items:center}
+.slab .nm{grid-area:nm;font-size:12.5px;color:var(--ink2);line-height:1.6}
+.slab .vl{grid-area:vl;font-size:13px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.slab input{grid-area:rg;width:100%}
+input[type=range]{-webkit-appearance:none;appearance:none;height:24px;background:transparent;cursor:pointer;margin:0;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--terra);border:2.5px solid var(--bg2);margin-top:-7.5px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:2px solid #fff;border-radius:50%;background:var(--terra)}
+.tog{border:1px solid var(--line);background:var(--bg2);border-radius:999px;font-size:12px;padding:8px 14px;color:var(--ink2);cursor:pointer;font-family:inherit;line-height:1.5}
+.tog.on{background:var(--gold-l);border-color:var(--gold);color:#5a3d0a;font-weight:700}
+body.dark .tog.on{color:#f2dfae}
+
+/* scenes tabs */
+.scenetabs{display:flex;flex-wrap:wrap;gap:var(--s2);padding:var(--s3) var(--s4);border-top:1px solid var(--line)}
+.stab{flex:0 1 auto;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:6px 12px;font-size:12px;line-height:1.5;color:var(--ink2);font-family:inherit;cursor:pointer}
+.stab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* cards */
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4);margin:var(--s5) 0 0;box-shadow:var(--shadow)}
+.card h2{font-size:16px;margin:0 0 var(--s3);display:flex;align-items:center;gap:var(--s2);font-weight:800;line-height:1.6}
+.card h2 i{font-style:normal;width:24px;height:24px;border-radius:8px;background:var(--gold-l);color:#6b4a10;display:grid;place-items:center;font-size:12px;flex:0 0 auto}
+body.dark .card h2 i{color:#f0dca6}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 var(--s3) 0;padding-inline-start:30px;font-size:15px;line-height:1.9}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.42em;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg2);font-size:11px;display:grid;place-items:center;font-weight:700}
+.steps li b{color:var(--terra)}
+
+/* formulas */
+.flist{display:flex;flex-direction:column}
+.frow{display:grid;gap:var(--s2);padding:var(--s3) 0;border-bottom:1px dashed var(--line);font-size:15px;line-height:1.9}
+.frow:first-child{padding-top:0}
+.frow:last-child{border-bottom:none;padding-bottom:0}
+.frow .why{font-size:12px;color:var(--ink2);line-height:1.6;text-align:start}
+.frow .fx{overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;padding-bottom:2px}
+.frow .fx::-webkit-scrollbar{display:none}
+
+/* worked example */
+.ex{background:linear-gradient(180deg,var(--bg2),#fffaf0);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4);margin:var(--s5) 0 0}
+body.dark .ex{background:linear-gradient(180deg,var(--bg2),#232b2c)}
+.ex .q{font-weight:700;font-size:15px;line-height:1.9;margin-bottom:var(--s3)}
+.ex .q span{color:var(--gold);font-weight:800}
+.ex .sol{font-size:14.5px}
+.ex .sol p{margin:0 0 var(--s3);display:grid;gap:var(--s1);line-height:1.95}
+.ex .sol p:last-child{margin-bottom:0}
+.ex .sol p b{color:var(--teal);font-size:12px;line-height:1.6;letter-spacing:.2px}
+.ex .ans{margin-top:var(--s4);padding:var(--s3) var(--s4);border-radius:var(--r-sm);background:var(--teal-l);font-size:14.5px;line-height:1.9;border-inline-start:3px solid var(--teal)}
+
+/* quiz */
+.quiz{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4);margin:var(--s5) 0 0}
+.quiz .q{font-size:15px;font-weight:700;line-height:1.9;margin-bottom:var(--s3)}
+.opts{display:flex;flex-direction:column;gap:var(--s2)}
+.opt{border:1px solid var(--line);background:var(--bg);border-radius:var(--r-sm);padding:var(--s3) var(--s3);font-size:14.5px;line-height:1.8;text-align:start;font-family:inherit;color:var(--ink);cursor:pointer;display:flex;gap:var(--s3);align-items:center;transition:background .15s,border-color .15s}
+.opt .k{width:22px;height:22px;border-radius:7px;background:var(--line);display:grid;place-items:center;font-size:11.5px;flex:0 0 auto;font-weight:700}
+.opt.ok{background:#e3f1e6;border-color:var(--green)}
+.opt.ok .k{background:var(--green);color:#fff}
+.opt.no{background:#f7e3df;border-color:var(--red);opacity:.85}
+.opt.no .k{background:var(--red);color:#fff}
+body.dark .opt.ok{background:#20382a}
+body.dark .opt.no{background:#3a211d}
+.qfb{font-size:13px;margin-top:var(--s3);color:var(--ink2);line-height:1.8;display:none}
+.qfb.show{display:block}
+
+/* math */
+.eq{direction:rtl;unicode-bidi:isolate;line-height:2.1;font-size:17px}
+.eq.ltr{direction:ltr;text-align:left}
+.eq .num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.fr{display:inline-flex;flex-direction:column;vertical-align:-0.62em;align-items:center;line-height:1.12;margin:0 .14em;font-size:.92em}
+.fr>i{font-style:normal;display:block;padding:0 .22em}
+.fr>i:first-child{border-bottom:1.7px solid currentColor;padding-bottom:.04em}
+.fr>i:last-child{padding-top:.04em}
+.int{display:inline-flex;align-items:center;vertical-align:-.3em;margin:0 .06em}
+.int>s{display:inline-block;width:.52em;height:1.45em;vertical-align:-.35em;background:currentColor;-webkit-mask:var(--int) center/contain no-repeat;mask:var(--int) center/contain no-repeat}
+.isym{display:inline-block;width:.54em;height:1.18em;vertical-align:-.16em;background:currentColor;-webkit-mask:var(--int) center/contain no-repeat;mask:var(--int) center/contain no-repeat}
+.int>span{display:inline-flex;flex-direction:column;font-size:.66em;line-height:1.25;align-items:flex-start;margin-inline-start:.02em}
+sup{font-size:.68em;vertical-align:.45em}
+sub{font-size:.68em;vertical-align:-.2em;margin-inline-start:.14em}
+.hl{color:var(--terra);font-weight:700}
+.hl2{color:var(--teal);font-weight:700}
+.dim{color:var(--ink2)}
+
+/* perf hud */
+.hud{position:fixed;inset-inline-end:var(--s3);bottom:calc(var(--nav-h) + var(--s3));z-index:40;background:rgba(20,28,30,.92);color:#8ef0c8;font:11.5px/1.5 ui-monospace,monospace;padding:var(--s2) var(--s3);border-radius:10px;display:none;white-space:pre;direction:ltr;text-align:left}
+.hud.on{display:block}
+
+/* bottom nav */
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:35;background:rgba(255,253,247,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:var(--s2) var(--s4) calc(var(--s2) + env(safe-area-inset-bottom))}
+body.dark .bnav{background:rgba(31,40,44,.97)}
+.bnav-in{max-width:760px;margin:0 auto;display:flex;gap:var(--s2);align-items:center}
+.bnav button{flex:1 1 0;border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:12px;padding:12px var(--s2);font-size:13.5px;font-family:inherit;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:var(--s1);line-height:1.4}
+.bnav button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bnav button:disabled{opacity:.4}
+.pdot{font-size:11.5px;white-space:nowrap;color:var(--ink2);flex:0 0 auto;font-variant-numeric:tabular-nums;padding:0 var(--s1)}
+
+@media(min-width:640px){
+  h1{font-size:28px}
+  .cap{font-size:15px}
+  body{font-size:17px}
+}
+
+/* --- مفتاح الرسم تحت اللوحة --- */
+.cvlegend{display:none;flex-wrap:wrap;gap:6px 18px;padding:11px 18px;border-top:1px solid var(--line);background:var(--card2,#fff);font-size:12.5px;color:var(--ink2);line-height:1.5}
+.cvlegend.on{display:flex}
+.cvlegend i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-inline-end:7px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="logo">∫</div>
+    <div class="brand">
+      <b>التفاضل والتكامل — تالتة ثانوي</b>
+      <span>شرح متحرك · الرياضيات البحتة ٢٠٢٦/٢٠٢٧</span>
+    </div>
+    <div class="top-btns">
+      <button class="iconbtn" id="bhud" title="قياس الأداء">◷</button>
+      <button class="iconbtn" id="bdark" title="الوضع الليلي">◐</button>
+    </div>
+  </div>
+  <div class="rail" id="rail"></div>
+</header>
+
+<main class="wrap" id="view"></main>
+
+<div class="hud" id="hud"></div>
+
+<nav class="bnav"><div class="bnav-in">
+  <button id="bprev" type="button">‹ السابق</button>
+  <span class="pdot" id="pdot"></span>
+  <button id="bnext" class="primary" type="button">التالي ›</button>
+</div></nav>
+
+<script>
+window.CHAPTERS=window.CHAPTERS||[];
+window.CHAPTERS.push({
+id:'a1', no:'٠١', sec:'الأساسيات', short:'النهايات والاتصال',
+title:'النهايات والاتصال',
+sub:'أساس كل اللي جاي · الكتاب المدرسي بيعتمد عليه من غير ما يشرحه',
+idea:'النهاية هي «الدالة رايحة على فين؟» مش «الدالة بتساوي كام عند النقطة؟». الفجوة في الرسم مش مشكلة، المهم الناحيتين بيوصلوا لنفس الرقم.',
+scenes:[
+{
+ id:'a1s1', title:'فجوة في المنحنى', world:{x0:-0.6,x1:5,y0:-0.8,y1:7}, dur:12,
+ params:[{id:'h',label:'اقتراب هـ من ٢',min:0.03,max:2,step:0.01,val:1.8,dp:2}],
+ caps:[
+  {t:0,txt:'الدالة دي <em>د(س) = (س² − ٤) ÷ (س − ٢)</em>. لو عوّضنا بـ س = ٢ بيطلع ٠ ÷ ٠ — يعني الدالة مش معرّفة هناك.'},
+  {t:0.3,txt:'بس قرب من ٢ شوية بشوية: الناحية اليمين بتدي ٤٫٠١ و٤٫٠٠٠١، والناحية الشمال بتدي ٣٫٩٩ و٣٫٩٩٩٩.'},
+  {t:0.55,txt:'الناحيتين رايحين على نفس الرقم: <em>٤</em>. يبقى نها د(س) عند س = ٢ تساوي ٤.'},
+  {t:0.8,txt:'خد بالك: النهاية = ٤، لكن <em>د(٢) نفسها مش موجودة</em>. الرقم اللي بتقرب منه ≠ الرقم اللي بتوصله.'}
+ ],
+ live:function(p){return 'د(٢+هـ) = '+window.N(((2+p.h)*(2+p.h)-4)/p.h,3)+'   د(٢−هـ) = '+window.N(((2-p.h)*(2-p.h)-4)/(-p.h),3);},
+ frame:function(g){
+  var f=function(x){return (x*x-4)/(x-2);};
+  g.curve(f,{color:g.pal.teal,w:2.6});
+  var a=2+g.p.h, b=2-g.p.h;
+  g.line(a,0,a,f(a),{color:g.pal.terra,w:1,dash:[3,3]});
+  g.line(b,0,b,f(b),{color:g.pal.terra,w:1,dash:[3,3]});
+  g.dot(a,f(a),{color:g.pal.terra,r:5.5,ring:true});
+  g.dot(b,f(b),{color:g.pal.terra,r:5.5,ring:true});
+  g.dot(2,4,{color:g.pal.red,r:5,hollow:true});
+  g.txt(2,4-0.75,'فجوة',{size:11,color:g.pal.red,bold:true});
+  g.txt(4.95,2.2,'ص = د(س)',{size:12,color:g.pal.ink2,align:'right'});
+  g.txt(4.9,1.1,'د(س) = (س²−٤)÷(س−٢)',{size:11,color:g.pal.ink2,align:'right'});
+  /* سهم النهاية */
+  g.arrow(2.02,5.6,2.02,4.35,{color:g.pal.gold,w:2});
+  g.chip(2.02,6.15,'النهاية = ٤',{fill:g.pal.gold});
+ }
+},
+{
+ id:'a1s2', title:'أنواع الانقطاع', world:{x0:-3.2,x1:3.2,y0:-2.2,y1:4.4}, dur:9,
+ params:[{id:'k',label:'نوع الانقطاع',min:0,max:2,step:1,val:0,dp:0,fmt:function(v){return ['قابل للإزالة','قفزي','لانهائي'][Math.round(v)];}}],
+ caps:[
+  {t:0,txt:'<em>قابل للإزالة</em>: النهاية موجودة بس الدالة مش معرّفة عند النقطة (أو معرّفة برقم تاني). زي فجوة صغيرة في الطريق.'},
+  {t:0.34,txt:'<em>قفزي</em>: الناحية اليمين بتنتهي برقم، والشمال برقم تاني. الدالة بتنطّ.'},
+  {t:0.67,txt:'<em>لانهائي</em>: الدالة بتطير لمالانهاية عند النقطة. ده اللي بيحصل عند المقام بصفر.'}
+ ],
+ live:function(p){return ['قابل للإزالة','قفزي','لانهائي'][Math.round(p.k)];},
+ frame:function(g){
+  var k=Math.round(g.p.k);
+  var f;
+  if(k===0){ f=function(x){ if(Math.abs(x-1)<0.02) return null; return x<1? x+1 : x+1; };
+    g.curve(function(x){return Math.abs(x-1)<0.03?null:x+1;},{color:g.pal.teal,w:2.6});
+    g.dot(1,2,{color:g.pal.red,r:5.5,hollow:true});
+    g.txt(3.05,-1.75,'د(١) مش موجودة',{size:11,color:g.pal.red,align:'right',bold:true});
+  } else if(k===1){
+    g.curve(function(x){return x<1? x+0.6 : x-0.6;},{color:g.pal.teal,w:2.6});
+    g.dot(1,1.6,{color:g.pal.terra,r:4.5});
+    g.dot(1,0.4,{color:g.pal.terra,r:4.5});
+    g.txt(1.05,2.35,'نقلة ١٫٢',{size:11,color:g.pal.terra,bold:true,align:'left'});
+  } else {
+    g.curve(function(x){return Math.abs(x-1)<0.12?null:1/(x-1);},{color:g.pal.teal,w:2.6});
+    g.line(1,-2.2,1,4.4,{color:g.pal.red,w:1.4,dash:[4,4]});
+    g.txt(1.1,3.5,'مقام = ٠',{size:11,color:g.pal.red,bold:true,align:'left'});
+  }
+ }
+}],
+notes:[
+ 'عوّض أول حاجة. لو طلع رقم عادي، خلاص — دي نهاية مباشرة.',
+ 'لو طلع <b>٠ ÷ ٠</b>، ده مش جواب: يعني فيه عامل مشترك في البسط والمقام، حلّل واشطب.',
+ 'لو طلع رقم ÷ ٠، النهاية غالبًا <b>غير موجودة</b> (أو لانهائية) — قارن الناحيتين.',
+ 'الاتصال عند نقطة = الناحية اليمين = الناحية الشمال = قيمة الدالة. أي واحدة مختلفة، يبقى فيه انقطاع.'
+],
+formulas:[
+ ['نها<sub>س←أ</sub> د(س) = ل','النهاية موجودة وتساوي ل'],
+ ['نها<sub>س←أ<sup>−</sup></sub> د(س) = نها<sub>س←أ<sup>+</sup></sub> د(س)','شرط وجود النهاية'],
+ ['د(أ) موجودة و نها<sub>س←أ</sub> د(س) = د(أ)','شرط الاتصال عند أ'],
+ ['<span class="fr"><i>د(س+هـ) − د(س)</i><i>هـ</i></span> لما هـ ← ٠','هنا بيبدأ الاشتقاق']
+],
+example:{q:'أوجد نها<sub>س←٣</sub> <span class="fr"><i>س² − ٩</i><i>س − ٣</i></span>',
+ steps:[['التعويض','بـ س = ٣: البسط <span class="num">٩ − ٩ = ٠</span> والمقام <span class="num">٣ − ٣ = ٠</span> ← <span class="num">٠ ÷ ٠</span>'],
+  ['التحليل','س² − ٩ = (س − ٣)(س + ٣)'],
+  ['الاختصار','<span class="fr"><i>(س − ٣)(س + ٣)</i><i>س − ٣</i></span> = س + ٣  (بشرط س ≠ ٣)'],
+  ['التعويض تاني','نها<sub>س←٣</sub> (س + ٣) = ٣ + ٣ = ٦']],
+ ans:'النهاية = <b>٦</b>، مع إن د(٣) نفسها مش معرّفة.'},
+quiz:{q:'نها<sub>س←٠</sub> <span class="fr"><i>|س|</i><i>س</i></span> بتساوي كام؟',
+ opts:['١','−١','صفر','غير موجودة'],ok:3,
+ fb:'من اليمين |س| ÷ س = ١، ومن الشمال = −١. الناحيتين مش متساويين ← النهاية غير موجودة. ده انقطاع قفزي.'}
+});
+
+window.CHAPTERS=window.CHAPTERS||[];
+window.CHAPTERS.push({
+id:'a2', no:'٠٢', sec:'الأساسيات', short:'من القاطع للمماس',
+title:'الاشتقاق: من القاطع للمماس',
+sub:'تعريف المشتقة · أهم مشهد في الفرع كله',
+idea:'المشتقة مش قاعدة بتحفظها: هي ميل المماس. وميل المماس هو آخر قيمة بيوصلها ميل القاطع لما النقطتين يلزقوا في بعض.',
+scenes:[
+{
+ id:'a2s1', title:'القاطع بيبقى مماس', world:{x0:-2.4,x1:3.4,y0:-1,y1:5.4}, dur:13,
+ params:[
+  {id:'a',label:'نقطة التماس س',min:-1.6,max:2.6,step:0.01,val:0.8,dp:2},
+  {id:'h',label:'المسافة هـ',min:0.02,max:2.2,step:0.01,val:1.8,dp:2}
+ ],
+ caps:[
+  {t:0,txt:'فيه نقطتين على المنحنى: أ عند س، وب عند س + هـ. الخط اللي بيوصلهم اسمه <em>قاطع</em>، وميله = (د(س+هـ) − د(س)) ÷ هـ.'},
+  {t:0.28,txt:'الميل ده مش ميل المنحنى عند أ — ده ميل خط واصل بين نقطتين بعيدين.'},
+  {t:0.55,txt:'قرّب ب من أ: قلّل هـ. القاطع بيلف حوالين أ وبيلزق في المنحنى أكتر وأكتر.'},
+  {t:0.78,txt:'لما هـ تروح لصفر، القاطع يبقى <em>المماس</em>، وميله يبقى <em>ميل المنحنى عند أ = دَ(س)</em>.'}
+ ],
+ live:function(p){
+  var f=function(x){return x*x/2+0.5;};
+  var ms=(f(p.a+p.h)-f(p.a))/p.h;
+  return 'ميل القاطع = '+window.N(ms,3)+'   ·   ميل المماس = '+window.N(p.a,3);
+ },
+ frame:function(g){
+  var f=function(x){return x*x/2+0.5;}, fp=function(x){return x;};
+  var a=g.p.a, h=g.p.h, fa=f(a), fb=f(a+h);
+  var ms=(fb-fa)/h, mt=fp(a);
+  g.curve(f,{color:g.pal.teal,w:2.8});
+  /* القاطع */
+  g.line(a-1.4,fa-1.4*ms,a+h+1.6,fb+1.6*ms,{color:g.pal.gold,w:2,dash:[6,4]});
+  /* المماس */
+  g.line(a-1.2,fa-1.2*mt,a+1.4,fa+1.4*mt,{color:g.pal.terra,w:2.6});
+  /* مثلث دلتا */
+  g.line(a,fa,a+h,fa,{color:g.pal.ink2,w:1,dash:[2,2]});
+  g.line(a+h,fa,a+h,fb,{color:g.pal.ink2,w:1,dash:[2,2]});
+  g.txt((a+a+h)/2,fa-0.3,'Δس',{size:10.5,color:g.pal.ink2,bold:true});
+  g.txt(a+h+0.12,(fa+fb)/2,'Δص',{size:10.5,color:g.pal.ink2,align:'left',bold:true});
+  g.dot(a,fa,{color:g.pal.terra,r:6,ring:true});
+  g.dot(a+h,fb,{color:g.pal.gold,r:5.5,ring:true});
+  g.txt(a-0.42,fa+0.62,'أ',{size:12,color:g.pal.terra,align:'right',bold:true});
+  g.txt(a+h,fb+0.4,'ب',{size:12,color:g.pal.gold,bold:true});
+  /* الميلين */
+  g.txt(-1.8,0.55,'قاطع',{size:10.5,color:g.pal.gold,align:'left',bold:true});
+  g.txt(2.9,0.6,'مماس',{size:10.5,color:g.pal.terra,align:'right',bold:true});
+  if(h<0.2) g.chip(1.9,3.4,'هـ ← ٠',{fill:g.pal.red});
+ }
+},
+{
+ id:'a2s2', title:'المشتقة كدالة', world:{x0:-2.3,x1:2.3,y0:-2.4,y1:2.6}, dur:11,
+ caps:[
+  {t:0,txt:'فوق: المنحنى ص = د(س). تحت: نفس المحور س، بس بترسم عليه <em>المشتقة</em>.'},
+  {t:0.25,txt:'النقطة ماشية على المنحنى، ومماسها بيلف معاها. سيب عينك على ميل المماس.'},
+  {t:0.5,txt:'كل ميل بنقراه، بنحطه نقطة تحت على نفس س. لما المنحنى بيطلع، الميل موجب فالمشتقة فوق المحور.'},
+  {t:0.75,txt:'وعند القمة الميل بصفر، فالمشتقة بتقطع المحور. وبعدها الميل سالب فالمشتقة تحت. <em>المشتقة خريطة طلوع ونزول.</em>'}
+ ],
+ live:function(p,t){
+  var x=-2+4*t, fp=x*x-1;
+  return 'س = '+window.N(x,2)+'   دَ(س) = '+window.N(fp,2);
+ },
+ frame:function(g){
+  var f=function(x){return x*x*x/3-x;}, fp=function(x){return x*x-1;};
+  var x=-2+4*g.t, y=f(x), m=fp(x);
+  g.curve(f,{color:g.pal.teal,w:2.8});
+  g.curve(fp,{color:g.pal.gold,w:2.4,dash:[6,4]});
+  /* المماس */
+  g.line(x-0.9,y-0.9*m,x+0.9,y+0.9*m,{color:g.pal.terra,w:2});
+  g.dot(x,y,{color:g.pal.terra,r:6,ring:true});
+  g.line(x,y,x,fp(x),{color:g.pal.ink2,w:1,dash:[2,3]});
+  /* نقطة المشتقة */
+  g.dot(x,fp(x),{color:g.pal.gold,r:6,ring:true});
+  g.line(x,fp(x),x,0,{color:g.pal.gold,w:1.4,dash:[2,3]});
+  g.txt(1.9,2.2,'ص = د(س)',{size:11,color:g.pal.teal,align:'right'});
+  g.txt(1.9,-2.1,'ص = دَ(س)',{size:11,color:g.pal.gold,align:'right'});
+ }
+}],
+notes:[
+ 'المشتقة تعريفها نهاية: <b>دَ(س) = نها<sub>هـ←٠</sub> (د(س+هـ) − د(س)) ÷ هـ</b>. كل قاعدة جاية بعد كده هي اختصار للنهاية دي.',
+ 'القاطع بين نقطتين ← ميل متوسط. المماس عند نقطة ← ميل لحظي. اللي بيفرق هو إن هـ بتروح لصفر.',
+ 'قاعدة القوة: <b>الأس ينزل يضرب، والأس ينقص واحد</b>. س<sup>٧</sup> ← ٧س<sup>٦</sup>.',
+ 'الثابت مشتقتة صفر (خط أفقي ميله صفر)، والمعامل الثابت بيخرج بره.',
+ 'المشتقة دالة مش رقم: بتديك الميل عند أي س تحبها.'
+],
+formulas:[
+ ['دَ(س) = نها<sub>هـ←٠</sub> <span class="fr"><i>د(س+هـ) − د(س)</i><i>هـ</i></span>','التعريف'],
+ ['(س<sup>ن</sup>)َ = ن س<sup>ن−١</sup>','قاعدة القوة'],
+ ['(ك)َ = ٠ ، (ك د)َ = ك دَ','الثابت'],
+ ['(د ± هـ)َ = دَ ± هَ','الجمع والطرح'],
+ ['(د × هـ)َ = دَ هـ + د هَ','الضرب'],
+ ['(<span class="fr"><i>د</i><i>هـ</i></span>)َ = <span class="fr"><i>دَ هـ − د هَ</i><i>هـ<sup>٢</sup></i></span>','القسمة']
+],
+example:{q:'أوجد دَ(س) لو د(س) = ٣س<sup>٤</sup> − ٢س + ٧، وبعدين ميل المنحنى عند س = ١.',
+ steps:[['قاعدة القوة','(٣س<sup>٤</sup>)َ = ٣ × ٤ س<sup>٣</sup> = ١٢س<sup>٣</sup>'],
+  ['الحد التاني','(−٢س)َ = −٢'],
+  ['الثابت','(٧)َ = ٠'],
+  ['اجمع','دَ(س) = ١٢س<sup>٣</sup> − ٢'],
+  ['عند س = ١','دَ(١) = ١٢(١) − ٢ = ١٠']],
+ ans:'دَ(س) = ١٢س<sup>٣</sup> − ٢، وميل المماس عند س = ١ يساوي <b>١٠</b>.'},
+quiz:{q:'لو د(س) = ٥ لكل قيم س، تبقى دَ(س) = ؟',
+ opts:['٥','١','صفر','غير موجودة'],ok:2,
+ fb:'الدالة ثابتة، رسمها خط أفقي، ميله صفر في كل نقطة. يعني دَ(س) = ٠.'}
+});
+
+window.CHAPTERS=window.CHAPTERS||[];
+window.CHAPTERS.push({
+id:'a3', no:'٠٣', sec:'الأساسيات', short:'مشتقة المثلثية',
+title:'مشتقة الدوال المثلثية',
+sub:'جا وجتا · من دائرة الوحدة للتمثيل البياني',
+idea:'ميل منحنى جا عند أي زاوية = جتا الزاوية. مش حفظ: لو رسمت الميل نفسه كنقاط، بيطلع منحنى جتا بالظبط.',
+scenes:[
+{
+ id:'a3s1', title:'الميل بيرسم جتا', world:{x0:-0.5,x1:6.9,y0:-1.75,y1:1.75}, dur:14,
+ params:[{id:'th',label:'الزاوية س',min:0,max:6.28,step:0.01,val:1.1,dp:2,unit:' rad'}],
+ caps:[
+  {t:0,txt:'ده منحنى <em>ص = جا(س)</em>. النقطة ماشية عليه والمماس بيلف معاها.'},
+  {t:0.25,txt:'عند س = ٠ الميل أقصى ما يكون = ١. وعند القمة (س = π÷٢) الميل = صفر، لأن المماس أفقي.'},
+  {t:0.5,txt:'لو سجّلنا قيمة الميل عند كل س ورسمناها بنقطة، النقاط بتطلّع <em>منحنى جتا</em>.'},
+  {t:0.75,txt:'يبقى <em>(جا س)َ = جتا س</em>. وبنفس الطريقة (جتا س)َ = −جا س، بالسالب لأن الميل عند س = ٠ سالب.'}
+ ],
+ live:function(p){
+  return 'س = '+window.N(p.th,2)+'   ·   الميل = جتا س = '+window.N(Math.cos(p.th),3);
+ },
+ frame:function(g){
+  var th=g.p.th;
+  g.curve(Math.sin,{color:g.pal.teal,w:2.8});
+  g.curve(Math.cos,{color:g.pal.gold,w:2,dash:[6,4]});
+  var y=Math.sin(th), m=Math.cos(th);
+  g.line(th-0.95,y-0.95*m,th+0.95,y+0.95*m,{color:g.pal.terra,w:2.2});
+  g.dot(th,y,{color:g.pal.terra,r:6,ring:true});
+  g.line(th,y,th,0,{color:g.pal.ink2,w:1,dash:[2,3]});
+  g.dot(th,m,{color:g.pal.gold,r:6,ring:true});
+  g.txt(0.2,1.35,'جتا = '+g.N(m,2),{size:10,color:g.pal.gold,align:'left',bold:true});
+  /* محور الزوايا */
+  g.txt(0.28,-0.34,'٠',{size:9.5,color:g.pal.ink2,align:'left'});
+  g.txt(Math.PI,-0.3,'π',{size:9.5,color:g.pal.ink2});
+  g.txt(2*Math.PI,-0.3,'٢π',{size:9.5,color:g.pal.ink2});
+  [[Math.PI/2,'π','٢'],[3*Math.PI/2,'٣π','٢']].forEach(function(mk){
+    var pxp=g.X(mk[0]), pyp=g.Y(-0.2);
+    g.ctx.save(); g.ctx.fillStyle=g.pal.ink2; g.ctx.font='9px '+g.fa;
+    g.ctx.textAlign='center'; g.ctx.textBaseline='bottom';
+    g.ctx.fillText(mk[1],pxp,pyp-1);
+    g.ctx.strokeStyle=g.pal.ink2; g.ctx.lineWidth=1;
+    g.ctx.beginPath(); g.ctx.moveTo(pxp-7,pyp); g.ctx.lineTo(pxp+7,pyp); g.ctx.stroke();
+    g.ctx.textBaseline='top'; g.ctx.fillText(mk[2],pxp,pyp+1);
+    g.ctx.restore();
+  });
+  g.txt(6.6,1.4,'جا',{size:12,color:g.pal.teal,align:'right',bold:true});
+  g.txt(6.6,-1.5,'جتا',{size:12,color:g.pal.gold,align:'right',bold:true});
+  g.chip(2.3,-1.35,'الميل = '+g.N(m,2),{fill:g.pal.terra});
+ }
+},
+{
+ id:'a3s2', title:'إزاحة الطور والسلسلة', world:{x0:-0.5,x1:6.9,y0:-1.75,y1:1.75}, dur:12,
+ params:[{id:'k',label:'المعامل أ في جا(أ س)',min:1,max:3,step:0.1,val:2,dp:1}],
+ caps:[
+  {t:0,txt:'لو الزاوية بقت <em>٢س</em> بدل س، المنحنى بيتزنق: بيكمل دورتين في نفس المسافة.'},
+  {t:0.3,txt:'والميل بيتزنق بنفس النسبة: بيكبر ويصغر أسرع، فمشتقتها <em>٢ جتا(٢س)</em>.'},
+  {t:0.6,txt:'دي <em>قاعدة السلسلة</em>: مشتقة اللي بره × مشتقة اللي جوه. المشتقة بتتضرب في أ.'}
+ ],
+ live:function(p){return 'مشتقة جا('+window.N(p.k,1)+'س) = '+window.N(p.k,1)+' جتا('+window.N(p.k,1)+'س)';},
+ frame:function(g){
+  var k=g.p.k;
+  g.curve(function(x){return Math.sin(k*x);},{color:g.pal.teal,w:2.8});
+  g.curve(function(x){return k*Math.cos(k*x);},{color:g.pal.gold,w:2,dash:[6,4]});
+  g.line(0,-1.6,6.6,-1.6,{color:g.pal.line,w:1});
+  g.txt(6.6,1.5,'جا('+g.N(k,1)+'س)',{size:11.5,color:g.pal.teal,align:'right',bold:true});
+  g.txt(6.6,-1.5,'مشتقتها',{size:11.5,color:g.pal.gold,align:'right',bold:true});
+  var x=g.t*6.28, y=Math.sin(k*x);
+  g.dot(x,y,{color:g.pal.terra,r:5.5,ring:true});
+ }
+}],
+notes:[
+ 'خد الدالة زي ما هي، وغيّر جا ↔ جتا، وزوّد إشارة سالب لو بدأت بـ جتا.',
+ 'ظا س = جا س ÷ جتا س. اشتقها بقاعدة القسمة تطلع <b>قا²س</b>.',
+ 'مقلوبات المثلثية (قا، قتا، ظتا) مشتقاتها في جدول، وأغلبها بالسالب — راجعها في الرموز تحت.',
+ 'قاعدة السلسلة هي اللي بتخلي <b>جا(٣س)</b> تبقى <b>٣ جتا(٣س)</b>: اضرب في مشتقة الزاوية.',
+ 'الزاوية لازم تكون بالتقدير الدائري (rad)، مش درجات. المشتقة كلها مبنية على ده.'
+],
+formulas:[
+ ['(جا س)َ = جتا س','الأساس'],
+ ['(جتا س)َ = −جا س','بالإشارة السالبة'],
+ ['(ظا س)َ = قا<sup>٢</sup>س','من القسمة'],
+ ['(ظتا س)َ = −قتا<sup>٢</sup>س','من الكتاب ص ١٠٤'],
+ ['(قا س)َ = قا س ظا س','مقلوب'],
+ ['(قتا س)َ = −قتا س ظتا س','مقلوب'],
+ ['(جا(أ س + ب))َ = أ جتا(أ س + ب)','قاعدة السلسلة']
+],
+example:{q:'أوجد دَ(س) لو د(س) = ٢ جا(٣س) − جتا(س).',
+ steps:[['جا(٣س)','مشتقتها ٣ جتا(٣س)'],
+  ['٢ جا(٣س)','تبقى ٢ × ٣ جتا(٣س) = ٦ جتا(٣س)'],
+  ['−جتا(س)','مشتقتها −(−جا س) = +جا س'],
+  ['اجمع','دَ(س) = ٦ جتا(٣س) + جا س']],
+ ans:'دَ(س) = <b>٦ جتا(٣س) + جا س</b>.'},
+quiz:{q:'دَ(س) لو د(س) = ظا(س) تساوي؟',
+ opts:['قا<sup>٢</sup>س','−قتا<sup>٢</sup>س','ظا س قا س','جتا س'],ok:0,
+ fb:'ظا س = جا س ÷ جتا س. بقاعدة القسمة: (جتا·جتا − جا·(−جا)) ÷ جتا² = ١ ÷ جتا² = قا²س.'}
+});
+
+window.CHAPTERS=window.CHAPTERS||[];
+window.CHAPTERS.push({
+id:'a4', no:'٠٤', sec:'الأساسيات', short:'المماس والعمودي',
+title:'معادلتا المماس والعمودي',
+sub:'تطبيق المشتقة الأول · بيتسأل كل سنة',
+idea:'عند أي نقطة، ميل المماس = قيمة المشتقة عندها. والعمودي مقلوب الميل بالإشارة المعاكسة. وبعد الميل، معادلة خط مستقيم واحدة بس.',
+scenes:[
+{
+ id:'a4s1', title:'مماس وعمودي عند نقطة', world:{x0:-0.5,x1:4.6,y0:-1.4,y1:6.4}, dur:13,
+ params:[{id:'x1',label:'س₁ (نقطة التماس)',min:0.15,max:3.6,step:0.01,val:1,dp:2}],
+ caps:[
+  {t:0,txt:'المنحنى ص = س² − ٤س + ٥، ومشتقتها صَ = ٢س − ٤. حرّك النقطة وشوف الميل بيتغير.'},
+  {t:0.26,txt:'المماس (الأحمر) لامس المنحنى في نقطة واحدة، ميله <em>م = دَ(س₁)</em>. معادلته: <em>ص − ص₁ = م(س − س₁)</em>.'},
+  {t:0.52,txt:'العمودي (الأزرق) بيقطع المماس بزاوية ٩٠°، وميله <em>−١ ÷ م</em>.'},
+  {t:0.76,txt:'عند س = ٢ الميل بصفر: المماس أفقي، والعمودي بقى رأسي وميله غير معرف. الحالة دي بتتسأل.'}
+ ],
+ live:function(p){
+  var m=2*p.x1-4;
+  return 'م = ٢س₁ − ٤ = '+window.N(m,2)+(Math.abs(m)<0.02?'   (مماس أفقي)':'');
+ },
+ frame:function(g){
+  var f=function(x){return x*x-4*x+5;}, fp=function(x){return 2*x-4;};
+  var x1=g.p.x1, y1=f(x1), m=fp(x1);
+  g.curve(f,{color:g.pal.teal,w:2.8});
+  /* المماس */
+  var dx=1.25;
+  g.line(x1-dx,y1-dx*m,x1+dx,y1+dx*m,{color:g.pal.terra,w:2.4});
+  /* العمودي */
+  if(Math.abs(m)>0.12){
+    var mn=-1/m;
+    g.line(x1-1.0,y1-1.0*mn,x1+1.0,y1+1.0*mn,{color:g.pal.gold,w:2.2,dash:[7,4]});
+  } else {
+    g.line(x1,y1-1.6,x1,y1+1.4,{color:g.pal.gold,w:2.2,dash:[7,4]});
+  }
+  g.dot(x1,y1,{color:g.pal.ink,r:6,ring:true});
+  g.txt(4.45,-1.2,'(س₁، ص₁)',{size:10.5,color:g.pal.ink,bold:true,align:'right'});
+  /* زاوية قائمة */
+  var s=0.22, ux=1/Math.sqrt(1+m*m), uy=m/Math.sqrt(1+m*m);
+  g.line(x1+ux*s,y1+uy*s,x1+ux*s-uy*s,y1+uy*s+ux*s,{color:g.pal.ink2,w:1});
+  g.line(x1-uy*s,y1+ux*s,x1+ux*s-uy*s,y1+uy*s+ux*s,{color:g.pal.ink2,w:1});
+  g.chip(1.05,4.6,'م = '+g.N(m,2),{fill:g.pal.terra});
+  g.txt(0.15,-0.55,'مماس',{size:10.5,color:g.pal.terra,align:'left',bold:true});
+  g.txt(4.4,-0.55,'عمودي',{size:10.5,color:g.pal.gold,align:'right',bold:true});
+ }
+}],
+notes:[
+ 'أول خطوة دايمًا: <b>اشتق</b>. م = دَ(س₁) هو الميل، مش المعادلة.',
+ 'بعدين عوّض س₁ في الدالة الأصلية تجيب <b>ص₁</b> — النقطة لازم تكون على المنحنى.',
+ 'معادلة المماس: ص − ص₁ = م(س − س₁). مش محتاج تحفظ غير دي.',
+ 'ميل العمودي = <b>−١ ÷ م</b>. لو م = ٠ (مماس أفقي) العمودي رأسي: س = س₁.',
+ 'شروط زي «المماس يوازي المستقيم ك س + ب ص + جـ = ٠»: ميل المستقيم = −ك ÷ ب، ساويه بالمشتقة وطلّع س₁.'
+],
+formulas:[
+ ['م = دَ(س₁)','ميل المماس'],
+ ['ص − ص₁ = م(س − س₁)','معادلة المماس'],
+ ['م<sub>عمودي</sub> = <span class="fr"><i>−١</i><i>م</i></span>','ميل العمودي'],
+ ['ص − ص₁ = <span class="fr"><i>−١</i><i>م</i></span>(س − س₁)','معادلة العمودي'],
+ ['م = ٠ ← مماس أفقي · م غير معرف ← مماس رأسي','الحالتان الخاصتان'],
+ ['ظا θ = م','زاوية ميل المماس']
+],
+example:{q:'أوجد معادلتي المماس والعمودي لمنحنى ص = س<sup>٢</sup> − ٤س + ٥ عند النقطة (١، ٢).',
+ steps:[['اشتق','صَ = ٢س − ٤'],
+  ['الميل عند س = ١','م = ٢(١) − ٤ = −٢'],
+  ['المماس','ص − ٢ = −٢(س − ١) ← ٢س + ص − ٤ = ٠'],
+  ['ميل العمودي','−١ ÷ (−٢) = ١÷٢'],
+  ['العمودي','ص − ٢ = ½(س − ١) ← س − ٢ص + ٣ = ٠']],
+ ans:'المماس: <b>٢س + ص − ٤ = ٠</b> · العمودي: <b>س − ٢ص + ٣ = ٠</b>.'},
+quiz:{q:'مماس منحنى عند نقطة ميله ٤. ميل العمودي على المماس عند نفس النقطة؟',
+ opts:['٤','−٤','١÷٤','−١÷٤'],ok:3,
+ fb:'العمودي ميله مقلوب الميل بالإشارة المعاكسة: −١ ÷ ٤.'}
+});
+
+window.CHAPTERS=window.CHAPTERS||[];
+window.CHAPTERS.push({
+id:'a5', no:'٠٥', sec:'الأساسيات', short:'التكامل والمساحات',
+title:'التكامل: عكسي الاشتقاق',
+sub:'غير المحدود · المحدود · المساحة',
+idea:'التكامل سؤال مقلوب: «مين الدالة اللي لو اشتقتها تطلع دي؟». ولما بنسأل عن مساحة، بنقسمها مستطيلات ونزوّد العدد لحد ما الخطأ يختفي.',
+scenes:[
+{
+ id:'a5s1', title:'عائلة المنحنيات', world:{x0:-2.6,x1:2.6,y0:-4.2,y1:6.2}, dur:12,
+ params:[{id:'c',label:'الثابت ث',min:-3,max:3,step:0.05,val:0,dp:2}],
+ caps:[
+  {t:0,txt:'الخط المتقطع هو <em>د(س) = ٢س</em>. عايزين دالة مشتقتها ٢س — دي اسمها <em>الدالة الأصلية</em>.'},
+  {t:0.28,txt:'س² مشتقها ٢س. بس كمان س² + ١ و س² − ٣ مشتقتهم ٢س، لأن مشتقة الثابت صفر.'},
+  {t:0.55,txt:'يعني الحل مش دالة واحدة: <em>عائلة</em> كاملة، كلها بنفس الميل في كل س، وبيفرق بينها ارتفاع ثابت.'},
+  {t:0.78,txt:'عشان كده بنكتب <em>+ ث</em> في آخر أي تكامل غير محدود. من غيرها الحل ناقص.'}
+ ],
+ live:function(p){return '<i class="isym"></i> ٢س دس = س² + ث   (ث = '+window.N(p.c,2)+')';},
+ frame:function(g){
+  var c=g.p.c;
+  [-3,-1.5,1.5,3].forEach(function(k){
+    g.curve(function(x){return x*x+k;},{color:g.pal.line,w:1.5});
+  });
+  g.curve(function(x){return 2*x;},{color:g.pal.gold,w:2.4,dash:[7,4]});
+  g.curve(function(x){return x*x+c;},{color:g.pal.teal,w:3});
+  var x=1.1, m=2*x, y=x*x+c;
+  g.line(x-0.9,y-0.9*m,x+0.9,y+0.9*m,{color:g.pal.terra,w:2});
+  g.dot(x,y,{color:g.pal.terra,r:6,ring:true});
+  g.txt(3.05,4.9,'د(س) = ٢س',{size:11,color:g.pal.gold,align:'left',bold:true});
+  g.txt(3.05,4.05,'ص = س² + ث',{size:11.5,color:g.pal.teal,align:'left',bold:true});
+ }
+},
+{
+ id:'a5s2', title:'مستطيلات المساحة', world:{x0:-0.4,x1:4.8,y0:-0.6,y1:3.6}, dur:12,
+ params:[{id:'n',label:'عدد المستطيلات',min:3,max:60,step:1,val:6,dp:0}],
+ caps:[
+  {t:0,txt:'المساحة تحت المنحنى مفيش عندنا قانون ليها. بس المستطيل بنعرف مساحته: الطول × العرض.'},
+  {t:0.25,txt:'نقسّم الفترة مستطيلات، وناجمع مساحاتهم. الناتج تقريب مش دقيق، وفيه جزء طالع وجزء ناقص.'},
+  {t:0.5,txt:'زيد عدد المستطيلات: الخطأ بيصغر. اللي طالع بيعوّض اللي ناقص.'},
+  {t:0.75,txt:'لما العدد يروح لمالانهاية، المجموع يبقى <em>التكامل المحدد</em> — وده بالظبط المساحة.'}
+ ],
+ live:function(p){
+  var f=function(x){return 1.6+0.9*x-0.18*x*x;}, a=0.4, b=4.2, n=Math.round(p.n);
+  var s=0,h=(b-a)/n;
+  for(var i=0;i<n;i++){ s+=f(a+i*h)*h; }
+  return 'مجموع المستطيلات ≈ '+window.N(s,3);
+ },
+ frame:function(g){
+  var f=function(x){return 1.6+0.9*x-0.18*x*x;}, a=0.4, b=4.2, n=Math.round(g.p.n);
+  var h=(b-a)/n;
+  g.area(f,a,b,g.pal.teal,.18);
+  g.curve(f,{color:g.pal.teal,w:2.8});
+  for(var i=0;i<n;i++){
+    var x0=a+i*h, hgt=f(x0);
+    g.rect(x0,0,h,hgt,{fill:g.pal.gold,alpha:.3,stroke:g.pal.gold,w:.9});
+  }
+  g.txt(a,-0.38,'أ',{size:11,color:g.pal.ink2,bold:true});
+  g.txt(b,-0.38,'ب',{size:11,color:g.pal.ink2,bold:true});
+  g.line(a,0,b,0,{color:g.pal.ink,w:2});
+  g.txt(4.6,3.1,'ص = د(س)',{size:11,color:g.pal.teal,align:'right'});
+ }
+}],
+notes:[
+ 'التكامل غير المحدود بيرجّع <b>عائلة دوال</b>، ولازم <b>+ ث</b>. التكامل المحدد بيرجّع <b>رقم</b> (مساحة) — ومن غير ث.',
+ 'قاعدة القوة معكوسة: الأس بيزيد واحد، وتقسم على الأس الجديد. س<sup>٤</sup> ← س<sup>٥</sup> ÷ ٥.',
+ 'الحالة الشاذة: <i class="isym"></i> س<sup>−١</sup> دس = لوغاريتم، مش قاعدة القوة — لأن القسمة على صفر.',
+ 'المساحة بالتكامل المحدد بتتحسب من أ إلى ب، ولو المنحنى تحت المحور بتطلع <b>سالب</b>، فخد المطلق.',
+ 'اتأكد دايمًا بالاشتقاق: اشتق الناتج، لازم ترجع للدالة الأصلية.'
+],
+formulas:[
+ ['<i class="isym"></i> د(س) دس = د(س) + ث','الدالة الأصلية'],
+ ['<i class="isym"></i> س<sup>ن</sup> دس = <span class="fr"><i>س<sup>ن+١</sup></i><i>ن + ١</i></span> + ث','قاعدة القوة (ن ≠ −١)'],
+ ['<i class="isym"></i> ك س<sup>ن</sup> دس = ك <i class="isym"></i> س<sup>ن</sup> دس','الثابت بره'],
+ ['<i class="isym"></i> (د ± هـ) دس = <i class="isym"></i> د دس ± <i class="isym"></i> هـ دس','الجمع والطرح'],
+ ['<span class="int"><s></s><span><b>ب</b><b>أ</b></span></span> د(س) دس = د(ب) − د(أ)','المحدد'],
+ ['م = <span class="int"><s></s><span><b>ب</b><b>أ</b></span></span> |د(س)| دس','مساحة تحت المنحنى']
+],
+example:{q:'أوجد <i class="isym"></i> (٣س<sup>٢</sup> − ٤س) دس، وبعدين المساحة من س = ١ إلى س = ٢.',
+ steps:[['كل حد لوحده','<i class="isym"></i> ٣س² دس = ٣ × س³÷٣ = س³'],
+  ['الحد التاني','<i class="isym"></i> −٤س دس = −٤ × س²÷٢ = −٢س²'],
+  ['اجمع وزوّد ث','<i class="isym"></i> (٣س² − ٤س) دس = س³ − ٢س² + ث'],
+  ['للمساحة استخدم المحدد','س³ − ٢س² من ١ إلى ٢'],
+  ['عوّض','(٨ − ٨) − (١ − ٢) = ٠ − (−١) = ١']],
+ ans:'التكامل = <b>س³ − ٢س² + ث</b> · المساحة = <b>١</b> وحدة مربعة.'},
+quiz:{q:'<i class="isym"></i> س<sup>٣</sup> دس تساوي؟',
+ opts:['٣س<sup>٢</sup> + ث','س<sup>٤</sup> + ث','س<sup>٤</sup>÷٤ + ث','٤س<sup>٤</sup> + ث'],ok:2,
+ fb:'قاعدة القوة: الأس ٣ بيزيد واحد يبقى ٤، ونقسم على ٤. الناتج س⁴ ÷ ٤ + ث. جرّب تشتقها: ٤س³ ÷ ٤ = س³ ✓'}
+});
+
+window.CHAPTERS=window.CHAPTERS||[];
+window.CHAPTERS.push({
+id:'b1', no:'١-١', sec:'الوحدة الأولى · الاشتقاق وتطبيقاته', short:'ضمني وبارامتري',
+title:'الاشتقاق الضمني والبارامتري',
+sub:'الكتاب ص ١٠٨ · أول درس في التفاضل',
+idea:'مش كل منحنى بنقدر نكتبه على صورة ص = د(س). فبنشتق الطرفين زي ما هما — وكل ص فيها بنعتبرها دالة في س، يعني مشتقها فيها صَ.',
+scenes:[
+{
+ id:'b1s1', title:'دائرة: ص مش لوحدها', world:{x0:-6.4,x1:6.4,y0:-5,y1:5}, dur:12,
+ params:[{id:'th',label:'موضع النقطة على الدائرة',min:0.1,max:6.1,step:0.01,val:1,dp:2}],
+ caps:[
+  {t:0,txt:'س² + ص² = ٢٥. مفيش ص لوحدها في طرف، فمفيش ص = د(س) — دي علاقة ضمنية.'},
+  {t:0.25,txt:'عايزين ميل المماس. بنشتق الطرفين بالنسبة لس: مشتقة س² هي ٢س، ومشتقة ص² هي <em>٢ص صَ</em>.'},
+  {t:0.5,txt:'من ٢س + ٢ص صَ = ٠ نجيب <em>صَ = −س ÷ ص</em>. مفيش ثابت زيادة، الحل مباشر.'},
+  {t:0.75,txt:'حرّك النقطة: فوق الميل سالب، تحت الميل موجب، وعند س = ٠ المماس أفقي. عند ص = ٠ المماس رأسي.'}
+ ],
+ live:function(p){
+  var x=5*Math.cos(p.th), y=5*Math.sin(p.th);
+  return 'النقطة ('+window.N(x,1)+'، '+window.N(y,1)+')   ·   صَ = −س÷ص = '+window.N(-x/y,2);
+ },
+ frame:function(g){
+  var th=g.p.th, x=5*Math.cos(th), y=5*Math.sin(th);
+  var m=-x/y;
+  g.curve(function(xx){return Math.sqrt(Math.max(0,25-xx*xx));},{color:g.pal.teal,w:2.8});
+  g.curve(function(xx){return -Math.sqrt(Math.max(0,25-xx*xx));},{color:g.pal.teal,w:2.8});
+  g.line(x-1.9,y-1.9*m,x+1.9,y+1.9*m,{color:g.pal.terra,w:2.4});
+  g.line(x,y,x,0,{color:g.pal.ink2,w:1,dash:[2,3]});
+  g.line(x,y,0,y,{color:g.pal.ink2,w:1,dash:[2,3]});
+  g.dot(x,y,{color:g.pal.terra,r:6,ring:true});
+  g.txt(x+0.35,y+0.6,'(س، ص)',{size:10.5,color:g.pal.terra,bold:true,align:'left'});
+  g.txt(-6.15,-4.68,'س² + ص² = ٢٥',{size:11.5,color:g.pal.teal,align:'left'});
+  g.chip(-4.6,4.4,'صَ = '+g.N(m,2),{fill:g.pal.terra});
+ }
+},
+{
+ id:'b1s2', title:'بارامتري: نقطة بدل منحنى', world:{x0:-1.2,x1:9,y0:-1.2,y1:6.4}, dur:13,
+ params:[{id:'n',label:'قيمة الوسيط ن',min:0,max:3,step:0.01,val:1.2,dp:2}],
+ caps:[
+  {t:0,txt:'المنحنى ده معرّف بالوسيط: <em>س = ن²، ص = ٢ن</em>. النقطة بتتحرك مع ن.'},
+  {t:0.25,txt:'نقدر نجيب الميل من غير ما نحذف ن: <em>دص ÷ دس = (دص ÷ دن) ÷ (دس ÷ دن)</em>.'},
+  {t:0.5,txt:'دص ÷ دن = ٢، ودس ÷ دن = ٢ن. يبقى الميل = ٢ ÷ ٢ن = <em>١ ÷ ن</em>.'},
+  {t:0.75,txt:'والنقطة اللي عند ن = ٠ بالظبط؟ الميل غير معرف — لأن دس ÷ دن بصفر، والمماس رأسي.'}
+ ],
+ live:function(p){
+  var dx=2*p.n, dy=2;
+  return 'دس÷دن = '+window.N(dx,2)+'   ·   دص÷دن = ٢   ·   الميل = '+(p.n<0.02?'غير معرف':window.N(dy/dx,2));
+ },
+ frame:function(g){
+  var n=g.p.n, x=n*n, y=2*n, m=(n<0.02?null:1/n);
+  g.curve(function(t){return 2*Math.sqrt(Math.max(0,t));},{color:g.pal.teal,w:2.8});
+  if(m!==null){
+    g.line(x-1.3,y-1.3*m,x+1.3,y+1.3*m,{color:g.pal.terra,w:2.2});
+  } else {
+    g.line(x,y-1.1,x,y+1.1,{color:g.pal.terra,w:2.2,dash:[5,3]});
+  }
+  g.arrow(x,y,x+2*0.6,y,{color:g.pal.gold,w:2});
+  g.arrow(x,y,x,y+2*0.6,{color:g.pal.gold,w:2});
+  g.txt(x+1.0,y-0.35,'دس÷دن',{size:10,color:g.pal.gold,bold:true,align:'left'});
+  g.txt(x-0.1,y+1.05,'دص÷دن',{size:10,color:g.pal.gold,bold:true,align:'left'});
+  g.dot(x,y,{color:g.pal.terra,r:6,ring:true});
+  g.txt(4.2,5.6,'س = ن² ، ص = ٢ن',{size:11,color:g.pal.teal,align:'right'});
+  g.txt(7.4,4.7,'ن = '+g.N(n,2),{size:11,color:g.pal.ink2,align:'right'});
+ }
+}],
+notes:[
+ 'الضمني: اشتق الطرفين بالنسبة لس. كل حد فيه ص، مشتقته بتتضرب في <b>صَ</b>.',
+ 'مشتقة ص<sup>٢</sup> = ٢ص صَ · مشتقة ص<sup>٣</sup> = ٣ص<sup>٢</sup> صَ · مشتقة جا(ص) = جتا(ص) صَ.',
+ 'بعد الاشتقاق: حدود صَ في طرف، والباقي في الطرف التاني، واخرج صَ عامل مشترك.',
+ 'البارامتري: الميل = (دص÷دن) ÷ (دس÷دن). متحذفش الوسيط، اقسم بس.',
+ 'لو دس÷دن بصفر والميل غير معرف ← مماس رأسي. ولو دص÷دن بصفر ← مماس أفقي.'
+],
+formulas:[
+ ['س<sup>٢</sup> + ص<sup>٢</sup> = ٢٥ ← ٢س + ٢ص صَ = ٠','الدائرة'],
+ ['صَ = <span class="fr"><i>−س</i><i>ص</i></span>','ميل الدائرة'],
+ ['<span class="fr"><i>دص</i><i>دس</i></span> = <span class="fr"><i>دص ÷ دن</i><i>دس ÷ دن</i></span>','البارامتري'],
+ ['(ص<sup>ن</sup>)َ = ن ص<sup>ن−١</sup> صَ','قوة في ص'],
+ ['(جا ص)َ = جتا ص · صَ','مثلثية في ص']
+],
+example:{q:'إذا كان س<sup>٢</sup> + ص<sup>٢</sup> = ٢٥، أوجد صَ عند النقطة (٣، ٤) ثم معادلة المماس.',
+ steps:[['اشتق الطرفين','٢س + ٢ص صَ = ٠'],
+  ['اعزل صَ','٢ص صَ = −٢س ← صَ = −س ÷ ص'],
+  ['عوّض (٣، ٤)','صَ = −٣ ÷ ٤'],
+  ['معادلة المماس','ص − ٤ = (−٣÷٤)(س − ٣) ← ٣س + ٤ص − ٢٥ = ٠']],
+ ans:'صَ = <b>−٣÷٤</b> · المماس: <b>٣س + ٤ص = ٢٥</b>.'},
+quiz:{q:'مشتقة ص<sup>٢</sup> بالنسبة لـ س تساوي؟',
+ opts:['٢ص','٢صَ','٢ص صَ','ص<sup>٢</sup> صَ'],ok:2,
+ fb:'ص دالة في س، فمشتقة ص² هي ٢ص × صَ — دي قاعدة السلسلة. نسينا صَ يبقى الجواب ناقص.'}
+});
+
+window.CHAPTERS=window.CHAPTERS||[];
+window.CHAPTERS.push({
+id:'b2', no:'١-٢', sec:'الوحدة الأولى · الاشتقاق وتطبيقاته', short:'المشتقات العليا',
+title:'المشتقات العليا',
+sub:'الكتاب ص ١١٣ · المشتقة التانية والتالتة',
+idea:'المشتقة الأولى بتقول المنحنى بيطلع ولا بينزل. المشتقة التانية بتقول الميل نفسه بيزيد ولا بيقل — يعني شكل الانحناء. ومشتقة التانية هي مشتقة الأولى، مفيش جديد.',
+scenes:[
+{
+ id:'b2s1', title:'تلات منحنيات فوق بعض', world:{x0:-2.2,x1:2.2,y0:-3.4,y1:3.4}, dur:13,
+ params:[{id:'x',label:'قيمة س',min:-2,max:2,step:0.01,val:1.2,dp:2}],
+ caps:[
+  {t:0,txt:'<em>ص = س³÷٣ − س</em> (الأخضر). مشتقتها الأولى <em>صَ = س² − ١</em> (الأحمر).'},
+  {t:0.22,txt:'مشتقة المشتقة الأولى هي المشتقة التانية: <em>ص″ = ٢س</em> (الأزرق) — خط مستقيم.'},
+  {t:0.45,txt:'عند س = ١: صَ = ٠ (المنحنى وقف واتحول من نازل لطالع)، وص″ = ٢ موجب.'},
+  {t:0.68,txt:'إشارة ص″ بتقول الانحناء: موجب = المنحنى بيبقى كوب مفتوح لفوق، سالب = مفتوح لتحت، وصفر = نقطة انقلاب.'}
+ ],
+ live:function(p){
+  var x=p.x;
+  return 'ص = '+window.N(x*x*x/3-x,2)+'   صَ = '+window.N(x*x-1,2)+'   ص″ = '+window.N(2*x,2);
+ },
+ frame:function(g){
+  var x=g.p.x, y=x*x*x/3-x, v=x*x-1, a=2*x;
+  g.curve(function(t){return t*t*t/3-t;},{color:g.pal.teal,w:2.8});
+  g.curve(function(t){return t*t-1;},{color:g.pal.terra,w:2.2});
+  g.curve(function(t){return 2*t;},{color:g.pal.gold,w:2.2,dash:[6,4]});
+  g.line(x,-3.4,x,3.4,{color:g.pal.ink2,w:1,dash:[2,3]});
+  g.dot(x,y,{color:g.pal.teal,r:6,ring:true});
+  g.dot(x,v,{color:g.pal.terra,r:6,ring:true});
+  g.dot(x,a,{color:g.pal.gold,r:6,ring:true});
+  g.txt(2.15,2.45,'ص',{size:11,color:g.pal.teal,align:'right',bold:true});
+  g.txt(2.15,2.05,'صَ',{size:11,color:g.pal.terra,align:'right',bold:true});
+  g.txt(2.15,1.65,'ص″',{size:11,color:g.pal.gold,align:'right',bold:true});
+  g.txt(2.15,-2.9,'س = '+g.N(x,1),{size:10.5,color:g.pal.ink2,align:'right'});
+ }
+}],
+notes:[
+ 'المشتقة التانية = اشتق المشتقة الأولى. مفيش قاعدة جديدة، نفس القواعد مرتين.',
+ 'الرمز: صَ أولى، ص″ تانية، ص‴ تالتة. وبالنسبة لدالة د: دَ(س)، د″(س).',
+ 'المعنى: المشتقة الأولى = سرعة تغير الدالة. التانية = سرعة تغير السرعة (تسارع).',
+ 'في الحركة: الموقع ص(ن)، السرعة ع = دص÷دن، التسارع ت = دع÷دن = د²ص÷دن².',
+ 'ص″ بصفر ومبتغيرش إشارتها عند النقطة ← نقطة انقلاب، مش قيمة عظمى ولا صغرى.'
+],
+formulas:[
+ ['ص″ = <span class="fr"><i>د</i><i>دس</i></span>(<span class="fr"><i>دص</i><i>دس</i></span>) = <span class="fr"><i>د²ص</i><i>دس²</i></span>','التعريف'],
+ ['ص = س<sup>ن</sup> ← ص″ = ن(ن−١)س<sup>ن−٢</sup>','قوة مرتين'],
+ ['ع = <span class="fr"><i>دص</i><i>دن</i></span> ، ت = <span class="fr"><i>د²ص</i><i>دن²</i></span>','حركة'],
+ ['ص″ &gt; ٠ ← المنحنى مقعّر لأعلى','إشارة التانية'],
+ ['ص″ &lt; ٠ ← المنحنى مقعّر لأسفل','إشارة التانية']
+],
+example:{q:'إذا كان ص = ٢س<sup>٤</sup> − ٣س<sup>٢</sup> + ٥س، أوجد صَ و ص″.',
+ steps:[['الأولى','صَ = ٨س<sup>٣</sup> − ٦س + ٥'],
+  ['اشتق تاني','ص″ = ٢٤س<sup>٢</sup> − ٦'],
+  ['لو طلب التالتة','ص‴ = ٤٨س'],
+  ['قيمة عند س = ١','ص″(١) = ٢٤ − ٦ = ١٨ ← مقعّر لأعلى']],
+ ans:'صَ = <b>٨س³ − ٦س + ٥</b> · ص″ = <b>٢٤س² − ٦</b>.'},
+quiz:{q:'لو ص = س<sup>٣</sup>، تبقى ص″ عند س = ٢ كام؟',
+ opts:['٣س<sup>٢</sup> = ١٢','٦س = ١٢','٦','٦س = ٦'],ok:1,
+ fb:'صَ = ٣س²، ص″ = ٦س. عند س = ٢: ٦ × ٢ = ١٢. (الاختيار الأول مشتقة أولى مش تانية.)'}
+});
+
+window.CHAPTERS=window.CHAPTERS||[];
+window.CHAPTERS.push({
+id:'b3', no:'١-٣', sec:'الوحدة الأولى · الاشتقاق وتطبيقاته', short:'الأسية واللوغاريتمية',
+title:'مشتقات الدوال الأسية واللوغاريتمية',
+sub:'الكتاب ص ١١٧ · هـ^س ولو س',
+idea:'هـ^س هي الدالة الوحيدة اللي مشتقتها نفسها. عشان كده الميل عند أي نقطة بيساوي ارتفاع النقطة نفسها — وده اللي بيخليها أهم دالة في النمو.',
+scenes:[
+{
+ id:'b3s1', title:'الميل = الارتفاع', world:{x0:-2.6,x1:2.4,y0:-0.8,y1:8.4}, dur:12,
+ params:[{id:'x',label:'قيمة س',min:-2.2,max:2,step:0.01,val:0.6,dp:2}],
+ caps:[
+  {t:0,txt:'ده منحنى <em>ص = هـ^س</em>. هـ = ٢٫٧١٨ تقريبًا، نفس الرقم اللي جاي من المتسلسلة في الكتاب ص ١١٧.'},
+  {t:0.25,txt:'حرّك النقطة: المماس بيلف، والميل بيتغير — بس بيتغير بنفس طريقة الارتفاع بالظبط.'},
+  {t:0.5,txt:'عند أي س: <em>الارتفاع هـ^س والميل هـ^س</em>. الاتنين متساويين، عشان كده المنحنى الأحمر (الميل) هو نفس المنحنى.'},
+  {t:0.75,txt:'ولو الدالة <em>هـ^(أ س)</em>، الميل بيتضرب في أ: <em>أ هـ^(أ س)</em> — قاعدة السلسلة.'}
+ ],
+ live:function(p){
+  var x=p.x, y=Math.exp(x);
+  return 'هـ^س = '+window.N(y,3)+'   ·   الميل = هـ^س = '+window.N(y,3);
+ },
+ frame:function(g){
+  var x=g.p.x, y=Math.exp(x), m=y;
+  g.curve(Math.exp,{color:g.pal.teal,w:2.8});
+  g.line(x-1.05,y-1.05*m,x+1.05,y+1.05*m,{color:g.pal.terra,w:2.2});
+  g.line(x,0,x,y,{color:g.pal.gold,w:3});
+  g.line(x,y,x+0.9,y,{color:g.pal.terra,w:3,dash:[4,3]});
+  g.dot(x,y,{color:g.pal.terra,r:6,ring:true});
+  g.txt(x+0.2,y/2,'ارتفاع = '+g.N(y,2),{size:10,color:g.pal.gold,align:'left',bold:true});
+  g.txt(2.7,4.2,'ميل = '+g.N(m,2),{size:10.5,color:g.pal.terra,align:'left',bold:true});
+  g.txt(-1.0,7.4,'ص = هـ^س',{size:12,color:g.pal.teal,align:'right',bold:true});
+  g.dot(0,1,{color:g.pal.ink2,r:4});
+  g.txt(0.35,0.35,'(٠، ١)',{size:10,color:g.pal.ink2,align:'left'});
+ }
+},
+{
+ id:'b3s2', title:'لو س عكس هـ^س', world:{x0:-0.6,x1:6.4,y0:-1.2,y1:6}, dur:12,
+ params:[{id:'x',label:'قيمة س',min:0.25,max:5.6,step:0.01,val:2.4,dp:2}],
+ caps:[
+  {t:0,txt:'<em>ص = لو(س)</em> هي الدالة العكسية لـ هـ^س: لو سألت «هـ أس كام يساوي س؟» الجواب لو(س).'},
+  {t:0.28,txt:'المنحنيين مرسومين، وبينهم انعكاس حوالين الخط ص = س.'},
+  {t:0.52,txt:'ميل منحنى لو عند س = <em>١ ÷ س</em>. عند س = ١ الميل ١، وعند س = ٥ الميل ٠٫٢.'},
+  {t:0.75,txt:'لاحظ: الميل بيكبر كل ما نقرب من الصفر وبيقل كل ما نبعد — لكنه عمره ما يبقى سالب، لأن الدالة دايمًا بتزيد.'}
+ ],
+ live:function(p){
+  return 'لو('+window.N(p.x,2)+') = '+window.N(Math.log(p.x),3)+'   ·   الميل = ١÷س = '+window.N(1/p.x,3);
+ },
+ frame:function(g){
+  var x=g.p.x, y=Math.log(x), m=1/x;
+  g.curve(Math.log,{color:g.pal.teal,w:2.8});
+  g.curve(Math.exp,{color:g.pal.line,w:2});
+  g.line(-0.4,-0.4,5.6,5.6,{color:g.pal.ink2,w:1.2,dash:[5,4]});
+  g.line(x-0.9,y-0.9*m,x+0.9,y+0.9*m,{color:g.pal.terra,w:2.2});
+  g.dot(x,y,{color:g.pal.terra,r:6,ring:true});
+  g.dot(y,x,{color:g.pal.gold,r:5});
+  g.line(x,y,y,x,{color:g.pal.line,w:1,dash:[2,3]});
+  g.txt(1.2,5.5,'ص = هـ^س',{size:11,color:g.pal.ink2,align:'left'});
+  g.txt(5.9,1.9,'ص = لو(س)',{size:11.5,color:g.pal.teal,align:'right',bold:true});
+  g.txt(5.2,5.2,'ص = س',{size:10.5,color:g.pal.ink2,align:'right'});
+  g.chip(2.6,4.6,'الميل = '+g.N(m,2),{fill:g.pal.terra});
+ }
+}],
+notes:[
+ 'هـ^س مشتقتها هـ^س. مفيش تغيير — دي تعريف الرقم هـ نفسه.',
+ 'لو الدالة <b>هـ^(أ س)</b>، اضرب في مشتقة الأس: <b>أ هـ^(أ س)</b>. ولو الأس دالة كاملة: هـ^(د) × دَ.',
+ 'لو س (اللوغاريتم الطبيعي، أساسه هـ) مشتقته <b>١ ÷ س</b>. ولو(أ س) مشتقته ١ ÷ س (المعامل بيختفي).',
+ 'قبل ما تشتق لو، اتأكد إن اللي جوه موجب — اللوغاريتم مش معرّف عند الصفر أو السالب.',
+ 'دالة أسية أساسها مش هـ زي ٢^س: مشتقتها ٢^س × لو ٢.',
+ 'الاشتقاق اللوغاريتمي: خد لو للطرفين الأول لو الدالة مرفوعة لأس فيه س، زي س^س.'
+],
+formulas:[
+ ['(هـ<sup>س</sup>)َ = هـ<sup>س</sup>','الأساس'],
+ ['(هـ<sup>أ س</sup>)َ = أ هـ<sup>أ س</sup>','بالسلسلة'],
+ ['(هـ<sup>د(س)</sup>)َ = دَ(س) هـ<sup>د(س)</sup>','أس دالة'],
+ ['(لو س)َ = <span class="fr"><i>١</i><i>س</i></span>','اللوغاريتم الطبيعي'],
+ ['(لو(أ س))َ = <span class="fr"><i>١</i><i>س</i></span>','المعامل بيختفي'],
+ ['(أ<sup>س</sup>)َ = أ<sup>س</sup> لو أ','أساس مختلف عن هـ']
+],
+example:{q:'أوجد صَ لو ص = هـ<sup>٣س</sup> + لو(٥س) − س<sup>٢</sup>.',
+ steps:[['هـ^٣س','مشتقتها ٣هـ^٣س'],
+  ['لو(٥س)','مشتقتها ١ ÷ س'],
+  ['س²','مشتقتها ٢س'],
+  ['اجمع','صَ = ٣هـ^٣س + ١÷س − ٢س']],
+ ans:'صَ = <b>٣هـ<sup>٣س</sup> + ١÷س − ٢س</b>.'},
+quiz:{q:'مشتقة ص = هـ<sup>٥س</sup> تساوي؟',
+ opts:['هـ<sup>٥س</sup>','٥هـ<sup>٥س</sup>','٥س هـ<sup>٤س</sup>','هـ<sup>٥س</sup> ÷ ٥'],ok:1,
+ fb:'قاعدة السلسلة: مشتقة الأس ٥س هي ٥، فتضرب: ٥هـ^٥س. الاختيار الثالث خلط بين قاعدة القوة وقاعدة الأس.'}
+});
+
+window.CHAPTERS=window.CHAPTERS||[];
+window.CHAPTERS.push({
+id:'b4', no:'١-٤', sec:'الوحدة الأولى · الاشتقاق وتطبيقاته', short:'معدلات مرتبطة',
+title:'المعدلات الزمنية المرتبطة',
+sub:'الكتاب ص ١٢٨ · متغيرين بيتحركوا مع بعض',
+idea:'لما متغيرين مرتبطين بمعادلة، ومعدل واحد منهم معروف، معدل التاني بيتحسب بالاشتقاق بالنسبة للزمن — من غير ما نعرف الزمن نفسه.',
+scenes:[
+{
+ id:'b4s1', title:'نفخ البالون', world:{x0:-0.5,x1:9.5,y0:-0.8,y1:6.8}, dur:14,
+ params:[{id:'k',label:'معدل زيادة نصف القطر دع÷دن',min:0.2,max:2,step:0.05,val:0.8,dp:2,unit:' سم/ث'}],
+ caps:[
+  {t:0,txt:'البالون بيتنفخ. اللي بنتحكم فيه هو <em>نصف القطر ع</em>، وبيكبر بمعدل <em>دع ÷ دن</em> سم في الثانية.'},
+  {t:0.25,txt:'الحجم <em>ح = (٤÷٣) π ع³</em>. عارفين علاقة ح بـ ع، وكل واحدة فيهم دالة في الزمن.'},
+  {t:0.5,txt:'نشتق الطرفين بالنسبة للزمن: <em>دح ÷ دن = ٤π ع² × دع ÷ دن</em>.'},
+  {t:0.75,txt:'كل ما البالون يكبر، نفس الزيادة في ع بتدي زيادة أكبر في ح — لأن ع² بتكبر معاها. المعدل مش ثابت.'}
+ ],
+ live:function(p,t){
+  var r=0.7+2.1*((t*1.4)%1);
+  var dv=4*Math.PI*r*r*p.k;
+  return 'ع = '+window.N(r,2)+'   ح = '+window.N(4/3*Math.PI*r*r*r,1)+'   دح÷دن = '+window.N(dv,1);
+ },
+ frame:function(g){
+  var r=0.7+2.1*((g.t*1.4)%1);
+  var cx=g.X(2.6), cy=g.Y(2.6), R=r*36;
+  g.ctx.save();
+  g.ctx.beginPath(); g.ctx.arc(cx,cy,R,0,6.2832);
+  g.ctx.fillStyle=g.pal.tealL; g.ctx.globalAlpha=.55; g.ctx.fill();
+  g.ctx.globalAlpha=1; g.ctx.strokeStyle=g.pal.teal; g.ctx.lineWidth=2.4; g.ctx.stroke();
+  g.ctx.beginPath(); g.ctx.moveTo(cx,cy); g.ctx.lineTo(cx+R,cy);
+  g.ctx.strokeStyle=g.pal.terra; g.ctx.lineWidth=2; g.ctx.stroke();
+  g.ctx.restore();
+  g.txt(2.6+0.2,2.2,'ع',{size:12,color:g.pal.terra,bold:true});
+  var dv=4*Math.PI*r*r*g.p.k;
+  g.txt(9.35,5.6,'دع÷دن = '+g.N(g.p.k,1),{size:12,color:g.pal.terra,align:'right',bold:true});
+  g.txt(9.35,4.7,'دح÷دن = ٤π ع² × دع÷دن',{size:11,color:g.pal.ink2,align:'right'});
+  g.txt(9.35,4.0,'= '+g.N(dv,0)+' سم³/ث',{size:13,color:g.pal.teal,align:'right',bold:true});
+  g.txt(9.35,2.9,'ح = (٤÷٣)π ع³',{size:11,color:g.pal.ink2,align:'right'});
+  g.txt(9.35,2.2,'ع = '+g.N(r,2)+' سم',{size:11,color:g.pal.ink2,align:'right'});
+ }
+},
+{
+ id:'b4s2', title:'السلم المنزلق', world:{x0:-0.8,x1:6.6,y0:-0.9,y1:6.2}, dur:11,
+ params:[{id:'y',label:'ارتفاع القمة ص',min:0.5,max:4.7,step:0.01,val:3.6,dp:2}],
+ caps:[
+  {t:0,txt:'سلم طوله ٥ مستند على حيطة: <em>س² + ص² = ٢٥</em>. س المسافة من الحيطة، ص الارتفاع.'},
+  {t:0.28,txt:'القمة بتنزل بمعدل ٠٫٥ م/ث، يعني <em>دص ÷ دن = −٠٫٥</em> (سالبة لأن ص بتقل).'},
+  {t:0.52,txt:'نشتق بالنسبة للزمن: <em>٢س دس÷دن + ٢ص دص÷دن = ٠</em> ← دس÷دن = −(ص÷س)(دص÷دن).'},
+  {t:0.76,txt:'لما القمة تقرب من الأرض، ص÷س بيصغر... لكن س بيكبر بسرعة — القاعدة بتتزحلق أسرع وأسرع.'}
+ ],
+ live:function(p){
+  var y=p.y, x=Math.sqrt(Math.max(0.01,25-y*y));
+  var dy=-0.5, dx=-(y/x)*dy;
+  return 'س = '+window.N(x,2)+'   ·   دس÷دن = '+window.N(dx,2)+' م/ث';
+ },
+ frame:function(g){
+  var y=g.p.y, x=Math.sqrt(Math.max(0.01,25-y*y));
+  g.line(0,0,0,5.6,{color:g.pal.ink2,w:2.4});
+  g.line(0,0,5.8,0,{color:g.pal.ink2,w:2.4});
+  g.line(0,y,x,0,{color:g.pal.teal,w:3.6});
+  g.line(0,y,0,0,{color:g.pal.gold,w:2,dash:[4,3]});
+  g.line(0,0,x,0,{color:g.pal.terra,w:2,dash:[4,3]});
+  g.txt(-0.15,y/2,'ص',{size:12,color:g.pal.gold,align:'right',bold:true});
+  g.txt(x/2,-0.35,'س',{size:12,color:g.pal.terra,bold:true});
+  g.txt(x/2+0.3,y/2+0.25,'٥',{size:11,color:g.pal.teal,bold:true});
+  var dy=-0.5, dx=-(y/x)*dy;
+  g.arrow(0.15,y,0.15,y-0.9,{color:g.pal.red,w:2});
+  g.txt(0.55,y+0.5,'دص÷دن = −٠٫٥',{size:10,color:g.pal.red,align:'left'});
+  g.arrow(x,0.15,x+0.9,0.15,{color:g.pal.red,w:2});
+  g.txt(x+0.45,0.45,'دس÷دن = '+g.N(dx,2),{size:10,color:g.pal.red});
+  g.txt(5.6,5.2,'س² + ص² = ٢٥',{size:11,color:g.pal.teal,align:'right'});
+ }
+}],
+notes:[
+ 'ارسم وحدد المتغيرات، واكتب العلاقة اللي بينهم (فيثاغورس، حجم، مساحة، تشابه مثلثات).',
+ 'اشتق الطرفين بالنسبة للزمن <b>ن</b> — مش بالنسبة لـ س. كل متغير بيطلع بعده د(المتغير)÷دن.',
+ 'عوّض القيم المعروفة في اللحظة المطلوبة. المعدل موجب لو المتغير بيزيد، سالب لو بيقل.',
+ 'متعرّفش الزمن؟ مش محتاجه. الاشتقاق بيشيله من المعادلة.',
+ 'الوحدات لازم تتطابق: سم مع سم، ثانية مع ثانية. الرقم النهائي لازم يكون له وحدة.'
+],
+formulas:[
+ ['ح = <span class="fr"><i>٤</i><i>٣</i></span>π ع<sup>٣</sup> ← <span class="fr"><i>دح</i><i>دن</i></span> = ٤π ع<sup>٢</sup> <span class="fr"><i>دع</i><i>دن</i></span>','كرة'],
+ ['م = π ع<sup>٢</sup> ← <span class="fr"><i>دم</i><i>دن</i></span> = ٢π ع <span class="fr"><i>دع</i><i>دن</i></span>','دائرة'],
+ ['س<sup>٢</sup> + ص<sup>٢</sup> = ٢٥ ← ٢س<span class="fr"><i>دس</i><i>دن</i></span> + ٢ص<span class="fr"><i>دص</i><i>دن</i></span> = ٠','سلم/فيثاغورس'],
+ ['ح = <span class="fr"><i>١</i><i>٣</i></span>π ع<sup>٢</sup> ل ← <span class="fr"><i>دح</i><i>دن</i></span> = <span class="fr"><i>٢</i><i>٣</i></span>π ع ل <span class="fr"><i>دع</i><i>دن</i></span>','مخروط']
+],
+example:{q:'بالون كروي بيتنفخ بمعدل دع÷دن = ٠٫٥ سم/ث. أوجد معدل زيادة الحجم لما نصف القطر = ٤ سم.',
+ steps:[['العلاقة','ح = (٤÷٣)π ع³'],
+  ['اشتق بالنسبة لن','دح÷دن = ٤π ع² × دع÷دن'],
+  ['عوّض ع = ٤','٤π (١٦) × ٠٫٥'],
+  ['احسب','= ٣٢π ≈ ١٠٠٫٥ سم³/ث']],
+ ans:'معدل زيادة الحجم ≈ <b>١٠٠٫٥ سم³/ث</b> (بالظبط ٣٢π).'},
+quiz:{q:'دائرة مساحتها م = π ع²، ونصف قطرها بيكبر بمعدل ٢ سم/ث. لما ع = ٣، معدل زيادة المساحة؟',
+ opts:['٦π','١٢π','١٨π','٣٦π'],ok:1,
+ fb:'دم÷دن = ٢π ع × دع÷دن = ٢π(٣)(٢) = ١٢π سم²/ث.'}
+});
+
+window.CHAPTERS=window.CHAPTERS||[];
+window.CHAPTERS.push({
+id:'c1', no:'٢-١', sec:'الوحدة الثانية · سلوك الدالة', short:'تزايد وتناقص',
+title:'تزايد وتناقص الدوال',
+sub:'الكتاب ص ١٣٨ · إشارة المشتقة الأولى',
+idea:'المشتقة موجبة ← المنحنى طالع. سالبة ← نازل. بصفر ← واقف عند نقطة حرجة. مش محتاج ترسم عشان تعرف، بس تحل متباينة.',
+scenes:[
+{
+ id:'c1s1', title:'إشارة المشتقة', world:{x0:-3.2,x1:5.2,y0:-8.4,y1:6.4}, dur:14,
+ params:[{id:'x',label:'موضع س',min:-2.8,max:4.8,step:0.01,val:0.4,dp:2}],
+ legend:[{c:'teal',t:'ص الدالة'},{c:'terra',t:'صَ المشتقة (صَ = دَ(س))'}],
+ caps:[
+  {t:0,txt:'المنحنى ص = س³÷٣ − س² − ٣س + ٢ (الأخضر)، ومشتقتها صَ = س² − ٢س − ٣ (الأحمر المتقطع).'},
+  {t:0.22,txt:'صَ = (س − ٣)(س + ١). يعني بصفر عند س = −١ وعند س = ٣ — دي النقط الحرجة.'},
+  {t:0.45,txt:'قبل س = −١: المشتقة موجبة، المنحنى <em>متزايد</em>. بين −١ و ٣: سالبة، <em>متناقص</em>. بعد ٣: موجبة تاني.'},
+  {t:0.7,txt:'عشان كده س = −١ قيمة عظمى محلية، و س = ٣ قيمة صغرى محلية. المشتقة بتغيّر إشارتها عندهم.'}
+ ],
+ live:function(p){
+  var x=p.x, v=x*x-2*x-3;
+  return 'صَ = '+window.N(v,2)+(v>0.05?'   ← متزايدة':v<-0.05?'   ← متناقصة':'   ← نقطة حرجة');
+ },
+ frame:function(g){
+  var f=function(x){return x*x*x/3-x*x-3*x+2;}, fp=function(x){return x*x-2*x-3;};
+  var x=g.p.x, v=fp(x), m=v;
+  /* تظليل الفترات */
+  g.area(fp,-3.2,-1,g.pal.teal,.14);
+  g.area(fp,-1,3,g.pal.gold,.2);
+  g.area(fp,3,5.2,g.pal.teal,.14);
+  g.curve(fp,{color:g.pal.terra,w:2,dash:[6,4]});
+  g.curve(f,{color:g.pal.teal,w:2.8});
+  g.line(-1,-8.4,-1,6.4,{color:g.pal.ink2,w:1,dash:[2,4]});
+  g.line(3,-8.4,3,6.4,{color:g.pal.ink2,w:1,dash:[2,4]});
+  g.dot(-1,f(-1),{color:g.pal.gold,r:6,ring:true});
+  g.dot(3,f(3),{color:g.pal.gold,r:6,ring:true});
+  g.txt(-1.7,f(-1)-1.0,'عظمى',{size:10.5,color:g.pal.gold,align:'right',bold:true});
+  g.txt(3.15,f(3)-0.9,'صغرى',{size:10.5,color:g.pal.gold,align:'left',bold:true});
+  /* مماس متحرك */
+  g.line(x-1.0,f(x)-1.0*m,x+1.0,f(x)+1.0*m,{color:g.pal.terra,w:2});
+  g.dot(x,f(x),{color:g.pal.terra,r:6,ring:true});
+     }
+}],
+notes:[
+ 'خطوات السؤال: اشتق ← ساوي المشتقة بصفر ← طلّع النقط الحرجة ← جرّب قيمة في كل فترة تعرف الإشارة.',
+ 'المشتقة موجبة في فترة ← الدالة <b>متزايدة</b> فيها. سالبة ← <b>متناقصة</b>.',
+ 'الفترات بتتكتب بالمجال: ]−∞، −١[ ∪ ]٣، ∞[ متزايدة، و ]−١، ٣[ متناقصة.',
+ 'الدالة المتزايدة: كل ما س تكبر، ص تكبر. متناقصة: كل ما س تكبر، ص تقل.',
+ 'النقط الحرجة لوحدها مش كفاية: لازم تتأكد إن الإشارة بتتغير حوالين النقطة، وإلا دي مش نقطة رجوع.'
+],
+formulas:[
+ ['صَ &gt; ٠ في فترة ← الدالة متزايدة فيها','تعريف'],
+ ['صَ &lt; ٠ في فترة ← الدالة متناقصة فيها','تعريف'],
+ ['صَ = ٠ ← نقطة حرجة (مرشحة للقيم العظمى/الصغرى)','شرط ضروري'],
+ ['جدول الإشارة: إشارة صَ على كل فترة','طريقة الحل']
+],
+example:{q:'أوجد فترات التزايد والتناقص للدالة ص = س<sup>٣</sup> − ٣س<sup>٢</sup> + ١.',
+ steps:[['اشتق','صَ = ٣س² − ٦س = ٣س(س − ٢)'],
+  ['ساوي بصفر','٣س(س − ٢) = ٠ ← س = ٠ أو س = ٢'],
+  ['إشارة قبل ٠','س = −١: صَ = ٣(−١)(−٣) = ٩ موجبة ← متزايدة'],
+  ['بين ٠ و ٢','س = ١: صَ = ٣(١)(−١) = −٣ سالبة ← متناقصة'],
+  ['بعد ٢','س = ٣: صَ = ٣(٣)(١) = ٩ موجبة ← متزايدة']],
+ ans:'متزايدة على <b>]−∞، ٠[ ∪ ]٢، ∞[</b> · متناقصة على <b>]٠، ٢[</b>.'},
+quiz:{q:'دالة مشتقتها صَ = (س − ١)². إيه شكل الدالة عند س = ١؟',
+ opts:['قيمة عظمى','قيمة صغرى','نقطة انقلاب','نقطة حرجة بس مش عظمى ولا صغرى'],ok:3,
+ fb:'المشتقة بصفر عند س = ١، لكن (س−١)² مش بتتغير إشارتها — موجبة على الناحيتين. يبقى الدالة متزايدة قبلها وبعدها: نقطة رجوع أفقي، لا عظمى ولا صغرى.'}
+});
+
+window.CHAPTERS=window.CHAPTERS||[];
+window.CHAPTERS.push({
+id:'c2', no:'٢-٢', sec:'الوحدة الثانية · سلوك الدالة', short:'عظمى وصغرى',
+title:'القيم العظمى والصغرى',
+sub:'الكتاب ص ١٤٢ · القيم القصوى',
+idea:'القيمة العظمى المحلية هي قمة في الجيران: المنحنى طالع قبلها ونازل بعدها. صغرى العكس. اختبار المشتقة الأولى بيقرأ الإشارة، والتانية بتقرأ الانحناء.',
+scenes:[
+{
+ id:'c2s1', title:'قمة وقاع', world:{x0:-2.2,x1:4.2,y0:-4.2,y1:3.4}, dur:13,
+ params:[{id:'x',label:'موضع س',min:-1.6,max:3.6,step:0.01,val:-0.8,dp:2}],
+ caps:[
+  {t:0,txt:'ص = س³ − ٣س² + ١. عند القمة والقاع المماس بيلف ويبقى <em>أفقي</em> — الميل صفر.'},
+  {t:0.25,txt:'صَ = ٣س² − ٦س = ٣س(س − ٢) ← النقط الحرجة س = ٠ و س = ٢.'},
+  {t:0.5,txt:'عند س = ٠: صَ من موجب لسالب ← <em>قيمة عظمى</em> (ص = ١). وعند س = ٢: من سالب لموجب ← <em>قيمة صغرى</em> (ص = −٣).'},
+  {t:0.75,txt:'اختبار المشتقة التانية أسرع: ص″ = ٦س − ٦. عند ٠ سالبة ← عظمى، عند ٢ موجبة ← صغرى.'}
+ ],
+ live:function(p){
+  var x=p.x, v=3*x*x-6*x, a=6*x-6;
+  var st = Math.abs(v)<0.08 ? (a<0?'عظمى':'صغرى') : (v>0?'متزايدة':'متناقصة');
+  return 'صَ = '+window.N(v,2)+'   ص″ = '+window.N(a,2)+'   ← '+st;
+ },
+ frame:function(g){
+  var f=function(x){return x*x*x-3*x*x+1;}, fp=function(x){return 3*x*x-6*x;};
+  var x=g.p.x, y=f(x), m=fp(x);
+  g.curve(f,{color:g.pal.teal,w:2.8});
+  g.line(x-0.9,y-0.9*m,x+0.9,y+0.9*m,{color:g.pal.terra,w:2.2});
+  g.dot(x,y,{color:g.pal.terra,r:6,ring:true});
+  g.dot(0,1,{color:g.pal.gold,r:7,ring:true});
+  g.dot(2,-3,{color:g.pal.gold,r:7,ring:true});
+  g.line(0,0,0,1,{color:g.pal.gold,w:1,dash:[2,3]});
+  g.line(2,0,2,-3,{color:g.pal.gold,w:1,dash:[2,3]});
+  g.txt(0.12,1.6,'عظمى (٠، ١)',{size:10.5,color:g.pal.gold,align:'left',bold:true});
+  g.txt(2.1,-2.4,'صغرى (٢، −٣)',{size:10.5,color:g.pal.gold,align:'left',bold:true});
+  g.txt(0.35,3.05,'ص = س³ − ٣س² + ١',{size:11,color:g.pal.teal,align:'left'});
+ }
+}],
+notes:[
+ 'النقطة الحرجة = اللي المشتقة عندها صفر أو غير موجودة. مش كل نقطة حرجة عظمى أو صغرى.',
+ 'اختبار المشتقة الأولى: الإشارة بتتغير من + لـ − ← عظمى. من − لـ + ← صغرى. مش بتتغير ← لا دي ولا دي.',
+ 'اختبار المشتقة التانية: عند النقطة الحرجة، ص″ سالبة ← عظمى، موجبة ← صغرى، صفر ← الاختبار فاشل ارجع للأول.',
+ 'القيمة العظمى <b>المحلية</b> مش بالضرورة أكبر قيمة في المجال كله — دي أعلى من جيرانها بس.',
+ 'في المسائل: عوّض قيمة س في <b>الدالة الأصلية</b> تجيب القيمة، مش في المشتقة.'
+],
+formulas:[
+ ['صَ = ٠ أو غير موجودة ← نقطة حرجة','الشرط الضروري'],
+ ['صَ: + ← − عند س = أ ← قيمة عظمى','اختبار الأولى'],
+ ['صَ: − ← + عند س = أ ← قيمة صغرى','اختبار الأولى'],
+ ['ص″(أ) &lt; ٠ ← عظمى · ص″(أ) &gt; ٠ ← صغرى','اختبار التانية'],
+ ['ص″(أ) = ٠ ← الاختبار فاشل','احتياط']
+],
+example:{q:'أوجد القيم العظمى والصغرى المحلية للدالة ص = س<sup>٣</sup> − ٣س<sup>٢</sup> + ١.',
+ steps:[['اشتق','صَ = ٣س² − ٦س'],
+  ['ساوي بصفر','٣س(س − ٢) = ٠ ← س = ٠ أو س = ٢'],
+  ['المشتقة التانية','ص″ = ٦س − ٦'],
+  ['عند س = ٠','ص″ = −٦ &lt; ٠ ← عظمى، والقيمة ص(٠) = ١'],
+  ['عند س = ٢','ص″ = ٦ &gt; ٠ ← صغرى، والقيمة ص(٢) = −٣']],
+ ans:'عظمى محلية <b>١</b> عند س = ٠ · صغرى محلية <b>−٣</b> عند س = ٢.'},
+quiz:{q:'عند نقطة حرجة كانت ص″ = ٠. تعمل إيه؟',
+ opts:['تبقى عظمى على طول','تبقى صغرى على طول','ترجع لاختبار المشتقة الأولى وتشوف الإشارة','النقطة مش حرجة أصلاً'],ok:2,
+ fb:'اختبار المشتقة التانية مش بيحكم لما ص″ = ٠. لازم تشوف إشارة صَ قبل وبعد النقطة — لو مش بتتغير يبقى نقطة رجوع مش قمة ولا قاع.'}
+});
+
+window.CHAPTERS=window.CHAPTERS||[];
+window.CHAPTERS.push({
+id:'c3', no:'٢-٣', sec:'الوحدة الثانية · سلوك الدالة', short:'دراسة المنحنيات',
+title:'دراسة المنحنيات ورسمها',
+sub:'الكتاب ص ١٤٨ · من جدول الإشارة للرسم',
+idea:'مش بنرسم بالنقط وبس. بنحل إشارة صَ (طلوع ونزول) وإشارة ص″ (انحناء)، والجدول بيطلع الرسم لوحده: قمم، قيعان، ونقط انقلاب.',
+scenes:[
+{
+ id:'c3s1', title:'الرسم بيتولد من الجدول', world:{x0:-2.7,x1:2.7,y0:-3.2,y1:3.2}, dur:16,
+ caps:[
+  {t:0,txt:'ص = س³ − ٣س. صَ = ٣س² − ٣ = ٣(س − ١)(س + ١)، وص″ = ٦س.'},
+  {t:0.18,txt:'من اليمين للشمال: المشتقة موجبة ← المنحنى طالع. الأسهم على المحور بتقول الاتجاه في كل منطقة.'},
+  {t:0.42,txt:'عند س = ١ المشتقة بصفر والمشتقة التانية موجبة ← <em>قيمة صغرى</em> (ص = −٢).'},
+  {t:0.62,txt:'بين −١ و ١ المنحنى نازل. عند س = −١ عظمى محلية (ص = ٢).'},
+  {t:0.82,txt:'ص″ = ٠ عند س = ٠ وبتغيّر إشارتها ← <em>نقطة انقلاب</em>: الانحناء بيتحول من لأسفل لأعلى.'}
+ ],
+ live:function(p,t){
+  var x=-2.5+5*t, v=3*x*x-3, a=6*x;
+  return 'س = '+window.N(x,2)+'   ص = '+window.N(x*x*x-3*x,2)+'   صَ = '+window.N(v,2)+'   ص″ = '+window.N(a,2);
+ },
+ frame:function(g){
+  var f=function(x){return x*x*x-3*x;}, fp=function(x){return 3*x*x-3;}, fpp=function(x){return 6*x;};
+  var xc=-2.55+5.1*g.t;
+  /* تظليل الانحناء */
+  g.area(f,-2.7,0,g.pal.gold,.09);
+  g.area(f,0,2.7,g.pal.teal,.09);
+  /* أسهم الاتجاه */
+  for(var x=-2.4;x<=2.4;x+=0.3){
+    var up=fp(x)>0;
+    var yy=-2.75;
+    g.line(x,yy-0.12,x,yy+0.12,{color:up?g.pal.teal:g.pal.terra,w:1.4});
+    g.line(x,yy+(up?0.12:-0.12),x-0.07,yy+(up?0.02:-0.02),{color:up?g.pal.teal:g.pal.terra,w:1.4});
+    g.line(x,yy+(up?0.12:-0.12),x+0.07,yy+(up?0.02:-0.02),{color:up?g.pal.teal:g.pal.terra,w:1.4});
+  }
+  /* المنحنى يتكشف */
+  g.clipBox(-2.8,-3.3,xc,3.3);
+  g.curve(f,{color:g.pal.ink,w:3.2});
+  g.restore();
+  /* النقط */
+  if(xc>1){ g.dot(1,-2,{color:g.pal.terra,r:7,ring:true}); g.txt(1.12,-1.5,'صغرى',{size:10.5,color:g.pal.terra,align:'left',bold:true}); }
+  if(xc>-1){ g.dot(-1,2,{color:g.pal.gold,r:7,ring:true}); g.txt(-1.1,2.5,'عظمى',{size:10.5,color:g.pal.gold,align:'right',bold:true}); }
+  if(xc>0.05){ g.dot(0,0,{color:g.pal.ink2,r:6}); g.txt(0.1,-0.42,'انقلاب',{size:10,color:g.pal.ink2,align:'left'}); }
+  /* خط التقدم */
+  g.line(xc,-3.2,xc,3.2,{color:g.pal.terra,w:1,dash:[3,4]});
+  g.txt(-2.15,-3.05,'لأسفل',{size:9.5,color:g.pal.gold,align:'left'});
+  g.txt(2.6,-3.05,'لأعلى',{size:9.5,color:g.pal.teal,align:'right'});
+ }
+}],
+notes:[
+ 'خطوات الرسم: (١) المجال والنقط الحرجة (٢) إشارة صَ ← طلوع ونزول (٣) إشارة ص″ ← انحناء ونقط انقلاب (٤) القيم عند النقط (٥) القطوع مع المحاور.',
+ 'القطوع مع محور الصادات: عوّض س = ٠. مع محور السينات: حل ص = ٠.',
+ 'جدول التغير هو الإجابة نفسها في السؤال المقالي — الرسم لوحده من غير جدول بيخسر درجات.',
+ 'التقعر: ص″ موجبة ← المنحنى فوق المماس (كوب). سالبة ← تحت المماس (قبة).',
+ 'نقطة الانقلاب لازم يكون عندها مماس، وص″ تتغير إشارتها. ص″ = ٠ لوحدها مش كفاية.'
+],
+formulas:[
+ ['ص″ &gt; ٠ ← مقعّر لأعلى (كوب)','انحناء'],
+ ['ص″ &lt; ٠ ← مقعّر لأسفل (قبة)','انحناء'],
+ ['ص″ = ٠ + تغيّر إشارة ← نقطة انقلاب','الشرط'],
+ ['جدول: س | صَ | ص | الشكل','شكل الإجابة']
+],
+example:{q:'ادرس المنحنى ص = س<sup>٣</sup> − ٣س وارسمه.',
+ steps:[['المشتقة','صَ = ٣(س − ١)(س + ١) ← حرجة عند س = ±١'],
+  ['إشارة صَ','موجب قبل −١، سالب بين −١ و ١، موجب بعد ١'],
+  ['المشتقة التانية','ص″ = ٦س ← صفر عند س = ٠، سالبة قبلها وموجبة بعدها'],
+  ['القيم','ص(−١) = ٢ عظمى، ص(١) = −٢ صغرى، ص(٠) = ٠ انقلاب'],
+  ['القطوع','مع ص: (٠، ٠). مع س: س(س² − ٣) = ٠ ← ٠، ±√٣']],
+ ans:'عظمى (−١، ٢) · انقلاب (٠، ٠) · صغرى (١، −٢) · بيقطع محور السينات عند ٠ و ±√٣.'},
+quiz:{q:'دالة ص″ موجبة على فترة. شكل المنحنى فيها؟',
+ opts:['مقعّر لأعلى (كوب)','مقعّر لأسفل (قبة)','خط مستقيم','متزايدة بس مش معروف الانحناء'],ok:0,
+ fb:'ص″ موجبة معناها الميل نفسه بيزيد، فالمنحنى بيتقوّس لفوق: كوب مفتوح لأعلى.'}
+});
+
+window.CHAPTERS=window.CHAPTERS||[];
+window.CHAPTERS.push({
+id:'c4', no:'٢-٤', sec:'الوحدة الثانية · سلوك الدالة', short:'تطبيقات العظمى',
+title:'تطبيقات على القيم العظمى والصغرى',
+sub:'الكتاب ص ١٥٨ · مسائل الحياة',
+idea:'أكبر حجم صندوق، أقل تكلفة، أكبر مساحة. الخطوات واحدة: اكتب الدالة اللي عايز تكبّرها أو تصغّرها بمتغير واحد، اشتق، ساوي بصفر، واتأكد إنها فعلاً عظمى.',
+scenes:[
+{
+ id:'c4s1', title:'صندوق من لوح كرتون', plain:true, world:{x0:0,x1:6,y0:0,y1:1}, dur:15, ratio:1.02,
+ params:[{id:'x',label:'طول القطع من كل ركن س',min:0.2,max:5.6,step:0.05,val:1.2,dp:2}],
+ caps:[
+  {t:0,txt:'لوح مربع ضلعه ١٢. بنقطع مربع من كل ركن طول ضلعه س، ونطبق الحواف — يطلع صندوق مفتوح من فوق.'},
+  {t:0.24,txt:'القاعدة بقت <em>(١٢ − ٢س) × (١٢ − ٢س)</em>، والارتفاع <em>س</em>.'},
+  {t:0.46,txt:'الحجم: <em>ح = س(١٢ − ٢س)²</em>. عايزين أكبر حجم ممكن، والمجال ٠ &lt; س &lt; ٦.'},
+  {t:0.68,txt:'نشتق: حَ = (١٢ − ٢س)(١٢ − ٦س). بصفر عند س = ٦ (مرفوض، بيدي حجم صفر) و س = <em>٢</em>.'},
+  {t:0.86,txt:'س = ٢ ← القاعدة ٨ × ٨ والارتفاع ٢، والحجم <em>١٢٨</em> — ودي أكبر قيمة.'}
+ ],
+ live:function(p){
+  var x=p.x, v=x*Math.pow(12-2*x,2);
+  return 'القاعدة '+window.N(12-2*x,1)+' × '+window.N(12-2*x,1)+'   ·   ح = '+window.N(v,1);
+ },
+ frame:function(g){
+  var x=g.p.x, W=g.W, H=g.H, ctx=g.ctx, pal=g.pal;
+  var topH=Math.round(H*0.47);
+  var S=Math.min(W*0.42, topH*0.84), k=S/12;
+  var ox=(W-S)/2, oy=(topH-S)/2+2;
+  /* اللوح */
+  ctx.save();
+  ctx.fillStyle=pal.goldL; ctx.fillRect(ox,oy,S,S);
+  ctx.strokeStyle=pal.ink; ctx.lineWidth=1.6; ctx.strokeRect(ox,oy,S,S);
+  var c=x*k;
+  ctx.fillStyle=pal.red; ctx.globalAlpha=.22;
+  ctx.fillRect(ox,oy,c,c); ctx.fillRect(ox+S-c,oy,c,c);
+  ctx.fillRect(ox,oy+S-c,c,c); ctx.fillRect(ox+S-c,oy+S-c,c,c);
+  ctx.globalAlpha=1; ctx.strokeStyle=pal.red; ctx.lineWidth=1;
+  ctx.strokeRect(ox,oy,c,c); ctx.strokeRect(ox+S-c,oy,c,c);
+  ctx.strokeRect(ox,oy+S-c,c,c); ctx.strokeRect(ox+S-c,oy+S-c,c,c);
+  /* خطوط الطي */
+  ctx.strokeStyle=pal.teal; ctx.lineWidth=1.2; ctx.setLineDash([4,3]);
+  ctx.beginPath();
+  ctx.moveTo(ox+c,oy); ctx.lineTo(ox+c,oy+S);
+  ctx.moveTo(ox+S-c,oy); ctx.lineTo(ox+S-c,oy+S);
+  ctx.moveTo(ox,oy+c); ctx.lineTo(ox+S,oy+c);
+  ctx.moveTo(ox,oy+S-c); ctx.lineTo(ox+S,oy+S-c);
+  ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle=pal.red; ctx.font='700 10px '+g.fa; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('س',ox+c/2,oy+c/2);
+  ctx.strokeStyle=pal.red; ctx.lineWidth=1.4; ctx.beginPath();
+  ctx.moveTo(ox+S+4,oy+2); ctx.lineTo(ox+S-c-3,oy+c-3); ctx.stroke();
+  ctx.fillStyle=pal.red; ctx.font='700 9.5px '+g.fa; ctx.textAlign='left'; ctx.textBaseline='middle';
+  ctx.fillText('القطع',ox+S+6,oy+2);
+  ctx.fillStyle=pal.ink2;
+  ctx.fillText('١٢',ox+S/2,oy-7);
+  ctx.restore();
+  /* منحنى الحجم */
+  var by=topH+8, bh=H-by-24, vx0=26, vx1=W-14;
+  function V(u){return u*Math.pow(12-2*u,2);}
+  function px(u){return vx0+(u/6)*(vx1-vx0);}
+  function py(v){return by+bh-(v/145)*bh;}
+  ctx.save();
+  ctx.strokeStyle=pal.line; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(vx0,by); ctx.lineTo(vx0,by+bh); ctx.lineTo(vx1,by+bh); ctx.stroke();
+  ctx.beginPath();
+  for(var u=0;u<=6.001;u+=0.1){ var X0=px(u), Y0=py(V(u)); if(u===0)ctx.moveTo(X0,Y0); else ctx.lineTo(X0,Y0); }
+  ctx.strokeStyle=pal.teal; ctx.lineWidth=2.2; ctx.stroke();
+  /* النقطة الحالية */
+  var cx=px(x), cy=py(V(x));
+  ctx.setLineDash([3,3]); ctx.strokeStyle=pal.terra; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(cx,by+bh); ctx.lineTo(cx,cy); ctx.lineTo(vx0,cy); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.arc(cx,cy,5,0,6.2832); ctx.fillStyle=pal.terra; ctx.fill();
+  ctx.strokeStyle=pal.bg; ctx.lineWidth=2; ctx.stroke();
+  /* القمة */
+  ctx.beginPath(); ctx.arc(px(2),py(128),4.5,0,6.2832); ctx.fillStyle=pal.gold; ctx.fill();
+  ctx.fillStyle=pal.gold; ctx.font='700 10px '+g.fa; ctx.textAlign='center';
+  ctx.fillText('أكبر حجم',px(2),py(128)-12);
+  /* تسميات */
+  ctx.fillStyle=pal.ink2; ctx.font='10px '+g.fa;
+  ctx.textAlign='center'; ctx.fillText('س',vx1-2,by+bh+13);
+  ctx.textAlign='right'; ctx.fillText('ح',vx0-7,by+2);
+  ctx.textAlign='center'; ctx.fillText('٠',px(0),by+bh+13);
+  ctx.fillText('٢',px(2),by+bh+13); ctx.fillText('٤',px(4),by+bh+13);
+  ctx.textAlign='right'; ctx.fillText('ح',vx0-7,by+2);
+  ctx.restore();
+ }
+}],
+notes:[
+ 'الخطوة الأولى دايماً: <b>اكتب الدالة بمتغير واحد</b>. لو فيها متغيرين، استخدم العلاقة بينهم (محيط، مساحة، فيثاغورس) تحذف واحد.',
+ 'حدد <b>المجال</b> اللي المتغير مسموح فيه. الرقم اللي برّه المجال بيترفض حتى لو المشتقة قبله.',
+ 'اشتق، ساوي بصفر، وحل. بعدين استبعد الحلول المرفوضة.',
+ 'اتأكد إنها عظمى مش صغرى: المشتقة التانية، أو إشارة المشتقة الأولى، أو قارن القيمة بالحالات الطرفية.',
+ 'في مسائل الحياة: الوحدة جزء من الإجابة. والحجم/المساحة لازم يطلعوا موجبين.'
+],
+formulas:[
+ ['ح = س(١٢ − ٢س)<sup>٢</sup>','الصندوق'],
+ ['حَ = (١٢ − ٢س)(١٢ − ٦س)','بالاشتقاق'],
+ ['س = ٢ ← ح = ١٢٨','أكبر حجم'],
+ ['م = الطول × العرض','مساحة مستطيل'],
+ ['محيط ثابت ← أكبر مساحة = مربع','حالة كلاسيكية']
+],
+example:{q:'لوح مربع ضلعه ١٢، بنقطع مربع س من كل ركن ونطبق صندوق مفتوح. أوجد س اللي بتدي أكبر حجم.',
+ steps:[['الحجم','ح = س(١٢ − ٢س)²، والمجال ٠ &lt; س &lt; ٦'],
+  ['اشتق','حَ = (١٢ − ٢س)² + س·٢(١٢ − ٢س)(−٢)'],
+  ['اختصر','حَ = (١٢ − ٢س)(١٢ − ٢س − ٤س) = (١٢ − ٢س)(١٢ − ٦س)'],
+  ['ساوي بصفر','س = ٦ (مرفوض) أو س = ٢'],
+  ['اتأكد','ح(٢) = ١٢٨، وح(١) = ١٠٠، وح(٣) = ١٠٨ ← س = ٢ هي العظمى']],
+ ans:'س = <b>٢</b> · أكبر حجم = <b>١٢٨</b> وحدة مكعبة.'},
+quiz:{q:'نفس الصندوق بس اللوح ضلعه ٢٠. قيمة س اللي بتدي أكبر حجم؟',
+ opts:['٢','٣٫٣','٤','٦٫٦'],ok:1,
+ fb:'بالقاعدة العامة: ح = س(٢٠ − ٢س)²، حَ = (٢٠ − ٢س)(٢٠ − ٦س) ← س = ٢٠ ÷ ٦ ≈ ٣٫٣٣.'}
+});
+
+window.CHAPTERS=window.CHAPTERS||[];
+window.CHAPTERS.push({
+id:'d1', no:'٣-١', sec:'الوحدة الثالثة · التكامل المحدد', short:'تكامل الأسية واللوغ',
+title:'تكامل الدوال الأسية واللوغاريتمية',
+sub:'الكتاب ص ١٦٦ · أول درس في التكامل',
+idea:'هـ^س مشتقتها هـ^س، فتكاملها هـ^س + ث. و١÷س مشتقته لو س، فتكامل ١÷س هو لو س — والمساحة تحت ١÷س بتكبر بالظبط زي اللوغاريتم.',
+scenes:[
+{
+ id:'d1s1', title:'عكس هـ^س', world:{x0:-2.2,x1:2.2,y0:-1.6,y1:7.2}, dur:12,
+ params:[{id:'c',label:'الثابت ث',min:-1.4,max:3,step:0.05,val:0,dp:2}],
+ caps:[
+  {t:0,txt:'مشتقة هـ^س هي هـ^س، يبقى <em><i class="isym"></i> هـ^س دس = هـ^س + ث</em>.'},
+  {t:0.3,txt:'الثابت ث بيفرق في الارتفاع بس، مش في الميل: كل المنحنيات دي ميلها في أي نقطة = هـ^س.'},
+  {t:0.55,txt:'لو الأس فيه معامل: <em><i class="isym"></i> هـ^(٣س) دس = هـ^(٣س) ÷ ٣ + ث</em> — اقسم على مشتقة الأس.'},
+  {t:0.78,txt:'نفس المنطق لأي أساس: <i class="isym"></i> أ^س دس = أ^س ÷ لو أ + ث.'}
+ ],
+ live:function(p){return '<i class="isym"></i> هـ^س دس = هـ^س + ث   (ث = '+window.N(p.c,2)+')';},
+ frame:function(g){
+  var c=g.p.c;
+  [-1.2,0,1.2,2.6].forEach(function(k){ g.curve(function(x){return Math.exp(x)+k;},{color:g.pal.line,w:1.6}); });
+  g.curve(function(x){return Math.exp(x)+c;},{color:g.pal.teal,w:3});
+  var x=0.7, y=Math.exp(x)+c, m=Math.exp(x);
+  g.line(x-0.9,y-0.9*m,x+0.9,y+0.9*m,{color:g.pal.terra,w:2});
+  g.dot(x,y,{color:g.pal.terra,r:6,ring:true});
+  g.txt(-0.85,6.5,'ص = هـ^س + ث',{size:11.5,color:g.pal.teal,align:'right',bold:true});
+  g.txt(-0.85,5.7,'الميل في أي نقطة = هـ^س',{size:10,color:g.pal.ink2,align:'right'});
+  g.chip(0.9,-0.9,'ث = '+g.N(c,1),{fill:g.pal.gold});
+ }
+},
+{
+ id:'d1s2', title:'المساحة تحت ١÷س', world:{x0:-0.2,x1:7.2,y0:-0.3,y1:2.6}, dur:13,
+ params:[{id:'x',label:'الحد الأعلى س',min:1.1,max:7,step:0.01,val:3,dp:2}],
+ caps:[
+  {t:0,txt:'المنحنى ص = ١ ÷ س. المساحة من ١ لحد س بتكبر كل ما نبعد.'},
+  {t:0.28,txt:'المساحة دي <em>مش</em> بخط مستقيم ولا بقوة: هي <em>لو(س)</em> بالظبط.'},
+  {t:0.52,txt:'يعني <i class="isym"></i> (١÷س) دس = لو(س) + ث — والحالة دي بالذات هي استثناء قاعدة القوة (الأس −١).'},
+  {t:0.76,txt:'لاحظ: عند س = هـ المساحة = ١. عشان كده اللوغاريتم الطبيعي أساسه هـ.'}
+ ],
+ live:function(p){
+  return 'المساحة من ١ إلى '+window.N(p.x,2)+' = لو('+window.N(p.x,2)+') = '+window.N(Math.log(p.x),3);
+ },
+ frame:function(g){
+  var x=g.p.x;
+  g.area(function(t){return 1/t;},1,x,g.pal.gold,.34);
+  g.curve(function(t){return 1/t;},{color:g.pal.teal,w:2.8});
+  g.line(x,0,x,1/x,{color:g.pal.terra,w:1.4,dash:[3,3]});
+  g.dot(x,1/x,{color:g.pal.terra,r:5.5,ring:true});
+  g.dot(Math.E,1/Math.E,{color:g.pal.gold,r:5});
+  g.txt(Math.E+0.1,0.62,'هـ',{size:11,color:g.pal.gold,align:'left',bold:true});
+  g.txt(6.9,2.2,'ص = ١÷س',{size:11.5,color:g.pal.teal,align:'right',bold:true});
+  g.chip(3.6,1.75,'المساحة = '+g.N(Math.log(x),2),{fill:g.pal.terra});
+ }
+}],
+notes:[
+ '<i class="isym"></i> هـ^س دس = هـ^س + ث. أسهل تكامل في المنهج — لأنه بيرجع نفسه.',
+ '<i class="isym"></i> هـ^(أ س) دس = هـ^(أ س) ÷ أ + ث. اقسم على معامل الأس، عكس اللي بتعمله في الاشتقاق.',
+ '<i class="isym"></i> (١ ÷ س) دس = لو|س| + ث. المطلق مهم لأن ١÷س معرّفة للسالب كمان.',
+ '<i class="isym"></i> (دَ(س) ÷ د(س)) دس = لو|د(س)| + ث — دي صيغة بتتكرر في الأسئلة.',
+ 'دايماً اتأكد بالاشتقاق: اشتق الناتج، لازم يرجع الدالة اللي تحت التكامل.'
+],
+formulas:[
+ ['<i class="isym"></i> هـ<sup>س</sup> دس = هـ<sup>س</sup> + ث','الأساس'],
+ ['<i class="isym"></i> هـ<sup>أ س</sup> دس = <span class="fr"><i>هـ<sup>أ س</sup></i><i>أ</i></span> + ث','بمعامل'],
+ ['<i class="isym"></i> <span class="fr"><i>١</i><i>س</i></span> دس = لو|س| + ث','اللوغاريتم'],
+ ['<i class="isym"></i> أ<sup>س</sup> دس = <span class="fr"><i>أ<sup>س</sup></i><i>لو أ</i></span> + ث','أساس مختلف'],
+ ['<i class="isym"></i> <span class="fr"><i>دَ(س)</i><i>د(س)</i></span> دس = لو|د(س)| + ث','صيغة مفيدة']
+],
+example:{q:'أوجد <i class="isym"></i> (٣هـ<sup>٢س</sup> + <span class="fr"><i>٥</i><i>س</i></span>) دس.',
+ steps:[['هـ^٢س','<i class="isym"></i> هـ^٢س دس = هـ^٢س ÷ ٢'],
+  ['بالثلاثة','٣ × هـ^٢س ÷ ٢ = (٣÷٢)هـ^٢س'],
+  ['٥÷س','<i class="isym"></i> ٥÷س دس = ٥ لو|س|'],
+  ['اجمع','= (٣÷٢)هـ^٢س + ٥ لو|س| + ث']],
+ ans:'<b>(٣÷٢)هـ<sup>٢س</sup> + ٥ لو|س| + ث</b>'},
+quiz:{q:'<i class="isym"></i> هـ<sup>٤س</sup> دس تساوي؟',
+ opts:['هـ<sup>٤س</sup> + ث','٤هـ<sup>٤س</sup> + ث','هـ<sup>٤س</sup> ÷ ٤ + ث','هـ<sup>٤س</sup> ÷ ٤س + ث'],ok:2,
+ fb:'اقسم على معامل الأس: هـ^٤س ÷ ٤ + ث. جرّب تشتقها: ٤هـ^٤س ÷ ٤ = هـ^٤س ✓'}
+});
+
+window.CHAPTERS=window.CHAPTERS||[];
+window.CHAPTERS.push({
+id:'d2', no:'٣-٢', sec:'الوحدة الثالثة · التكامل المحدد', short:'طرق التكامل',
+title:'طرق التكامل: التعويض والتجزئة',
+sub:'الكتاب ص ١٧٢ · لما القواعد المباشرة مش كفاية',
+idea:'التعويض: غيّر المتغير يبقى الشكل أبسط ونفس المساحة. التجزئة: قسّم المساحة لجزئين، ومجموعهم = المستطيل الكبير.',
+scenes:[
+{
+ id:'d2s1', title:'التعويض: نفس المساحة بمتغير تاني', plain:true, world:{x0:0,x1:1,y0:0,y1:1}, dur:14, ratio:0.86,
+ params:[{id:'x',label:'الحد الأعلى س',min:0.1,max:1.2,step:0.01,val:0.8,dp:2}],
+ caps:[
+  {t:0,txt:'عايزين <i class="isym"></i> ٢س(س² + ١)³ دس. الشكل معقد، بس فيه س²+١ اللي جوه، ومشتقتها ٢س بره.'},
+  {t:0.28,txt:'نحط <em>ع = س² + ١</em>، يبقى <em>دع = ٢س دس</em>. الجزء اللي بره بقى دع.'},
+  {t:0.52,txt:'التكامل بقى <em><i class="isym"></i> ع³ دع</em> — قاعدة قوة عادية = ع⁴ ÷ ٤ + ث.'},
+  {t:0.75,txt:'نرجع للمتغير الأصلي: <em>(س² + ١)⁴ ÷ ٤ + ث</em>. تحت: نفس المساحة بعد ما اتغير المتغير.'}
+ ],
+ live:function(p){
+  var x=p.x, u=x*x+1;
+  return 'ع = س² + ١ = '+window.N(u,2)+'   ·   (ع⁴ ÷ ٤) = '+window.N(Math.pow(u,4)/4,2);
+ },
+ frame:function(g){
+  var W=g.W,H=g.H,ctx=g.ctx,pal=g.pal,x=g.p.x;
+  var mid=Math.round(H*0.5);
+  function panel(py0,ph,x0,x1,fn,cur,color,title,axlab){
+    var px=function(u){return 26+((u-x0)/(x1-x0))*(W-40);};
+    var mx=0.0001;
+    for(var u=x0;u<=x1+1e-9;u+=(x1-x0)/50) mx=Math.max(mx,fn(u));
+    mx*=1.1;
+    var py=function(v){return py0+ph-(v/mx)*ph;};
+    ctx.save();
+    ctx.strokeStyle=pal.line; ctx.lineWidth=1.3;
+    ctx.beginPath(); ctx.moveTo(px(x0),py(0)); ctx.lineTo(px(x1),py(0)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px(x0),py(0)); ctx.lineTo(px(x0),py0); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px(x0),py(0));
+    for(var u2=x0;u2<cur;u2+=(cur-x0)/60) ctx.lineTo(px(u2),py(fn(u2)));
+    ctx.lineTo(px(cur),py(fn(cur))); ctx.lineTo(px(cur),py(0)); ctx.closePath();
+    ctx.fillStyle=pal.gold; ctx.globalAlpha=.4; ctx.fill(); ctx.globalAlpha=1;
+    ctx.beginPath();
+    for(var u3=x0;u3<=x1+1e-9;u3+=(x1-x0)/90){ var Y=py(fn(u3)); if(u3===x0)ctx.moveTo(px(u3),Y); else ctx.lineTo(px(u3),Y); }
+    ctx.strokeStyle=color; ctx.lineWidth=2.4; ctx.stroke();
+    ctx.beginPath(); ctx.arc(px(cur),py(fn(cur)),4.5,0,6.2832); ctx.fillStyle=pal.terra; ctx.fill();
+    ctx.fillStyle=pal.ink2; ctx.font='700 10.5px '+g.fa; ctx.textAlign='left'; ctx.textBaseline='top';
+    ctx.fillText(title, 34, py0-1);
+    ctx.font='10.5px '+g.fa; ctx.textAlign='right'; ctx.textBaseline='bottom';
+    ctx.fillText(axlab, W-8, py0+ph+2);
+    ctx.restore();
+  }
+  panel(14, mid-26, 0, 1.25, function(t){return 2*t*Math.pow(t*t+1,3);}, x, pal.teal, 'التكامل الأصلي: ٢س(س²+١)³', 'س');
+  panel(mid+16, H-mid-34, 1, 2.5625, function(u){return u*u*u;}, x*x+1, pal.ink2, 'بعد التعويض: ع³', 'ع');
+ }
+}],
+notes:[
+ 'التعويض: دوّر على دالة جوه ومشتقتها بره. حط ع = الدالة الداخلية، واستبدل دس بـ دع.',
+ 'في التكامل المحدد بالتعويض: غيّر حدود التكامل كمان، أو ارجع للمتغير الأصلي قبل التعويض.',
+ 'التجزئة: <i class="isym"></i> ع دص = ع ص − <i class="isym"></i> ص دع. اختار ع = الجزء اللي مشتقته أبسط (زي س)، وص = اللي تكامله سهل (زي هـ^س).',
+ 'التجزئة بتتكرر مرتين لو فيها س² × هـ^س، وبتلف وترجع لنفسها لو فيها هـ^س × جا س.',
+ 'مفيش قاعدة واحدة تنفع لكل حاجة: جرّب التعويض الأول، وبعده التجزئة، وبعده الكسور الجزئية.'
+],
+formulas:[
+ ['<i class="isym"></i> د(ع) × عَ دس = <i class="isym"></i> د(ع) دع','التعويض'],
+ ['<i class="isym"></i> ع دص = ع ص − <i class="isym"></i> ص دع','التجزئة'],
+ ['<i class="isym"></i> س هـ<sup>س</sup> دس = س هـ<sup>س</sup> − هـ<sup>س</sup> + ث','مثال تجزئة'],
+ ['<i class="isym"></i> س جتا س دس = س جا س + جتا س + ث','مثال تاني']
+],
+example:{q:'أوجد <i class="isym"></i> ٢س(س<sup>٢</sup> + ١)<sup>٣</sup> دس.',
+ steps:[['اختر التعويض','ع = س² + ١ ← دع = ٢س دس'],
+  ['استبدل','التكامل = <i class="isym"></i> ع³ دع'],
+  ['كامل','= ع⁴ ÷ ٤ + ث'],
+  ['ارجع للمتغير','= (س² + ١)⁴ ÷ ٤ + ث'],
+  ['تحقق بالاشتقاق','٤(س²+١)³ × ٢س ÷ ٤ = ٢س(س²+١)³ ✓']],
+ ans:'<b>(س<sup>٢</sup> + ١)<sup>٤</sup> ÷ ٤ + ث</b>'},
+quiz:{q:'<i class="isym"></i> س جتا(س) دس بالقاعدة <i class="isym"></i>ع دص = ع ص − <i class="isym"></i>ص دع، تختار إيه؟',
+ opts:['ع = جتا س ، ص = س','ع = س ، ص = جا س','ع = س جتا س','مش تنفع التجزئة'],ok:1,
+ fb:'ع = س (مشتقتها ١ بتبسط)، وص = جا س (تكامل جتا س). يبقى الناتج س جا س − <i class="isym"></i> جا س دس = س جا س + جتا س + ث.'}
+});
+
+window.CHAPTERS=window.CHAPTERS||[];
+window.CHAPTERS.push({
+id:'d3', no:'٣-٣', sec:'الوحدة الثالثة · التكامل المحدد', short:'التكامل المحدد',
+title:'التكامل المحدد',
+sub:'الكتاب ص ١٨٢ · النظرية الأساسية',
+idea:'المساحة بتتراكم. معدل تراكمها عند أي نقطة = ارتفاع المنحنى عند النقطة. عشان كده المساحة = الفرق بين قيمتين للدالة الأصلية.',
+scenes:[
+{
+ id:'d3s1', title:'المساحة بتتراكم', world:{x0:-0.3,x1:4.9,y0:-0.4,y1:7.6}, dur:14,
+ params:[{id:'x',label:'الحد الأعلى س',min:0.3,max:4.6,step:0.01,val:2.4,dp:2}],
+ caps:[
+  {t:0,txt:'المساحة من أ = ٠٫٣ لحد س بتكبر كل ما س تزيد. الدالة <em>م(س)</em> = المساحة المتراكمة.'},
+  {t:0.26,txt:'السؤال: بسرعة كام بتكبر؟ البار الأخضر فوق لسان التراكم بيقول: بمعدل = ارتفاع المنحنى عند س.'},
+  {t:0.5,txt:'يعني <em>مَ(س) = د(س)</em>: مشتقة دالة المساحة هي الدالة نفسها. دي النظرية الأساسية.'},
+  {t:0.74,txt:'وبما إن م(س) = د(س) − د(أ)، يبقى المساحة من أ إلى ب = <em>د(ب) − د(أ)</em> — رقم، مش عائلة.'}
+ ],
+ live:function(p){
+  var a=0.3, x=p.x;
+  var F=function(t){return 1.2*t+0.4*t*t-(0.16/3)*t*t*t;};
+  return 'المساحة = '+window.N(F(x)-F(a),3)+'   ·   د(س) = '+window.N(1.2+0.8*x-0.16*x*x,2);
+ },
+ frame:function(g){
+  var a=0.3, x=g.p.x;
+  var f=function(t){return 1.2+0.8*t-0.16*t*t;};
+  var F=function(t){return 1.2*t+0.4*t*t-(0.16/3)*t*t*t;};
+  g.area(f,a,x,g.pal.gold,.34);
+  g.curve(f,{color:g.pal.teal,w:2.8});
+  g.curve(F,{color:g.pal.ink2,w:2,dash:[6,4]});
+  g.line(a,0,a,f(a),{color:g.pal.ink2,w:1,dash:[3,3]});
+  g.line(x,0,x,f(x),{color:g.pal.terra,w:1.4,dash:[3,3]});
+  g.dot(x,f(x),{color:g.pal.terra,r:6,ring:true});
+  /* دالة المساحة */
+  g.dot(x,F(x),{color:g.pal.ink2,r:5.5});
+  g.dot(a,F(a),{color:g.pal.ink2,r:5.5});
+  g.line(a,F(a),x,F(a),{color:g.pal.ink2,w:1,dash:[2,3]});
+  g.line(x,F(a),x,F(x),{color:g.pal.ink2,w:2.4});
+  g.txt(x+0.55,(F(a)+F(x))/2,'د(س) − د(أ)',{size:10,color:g.pal.ink2,align:'left',bold:true});
+  /* بار معدل النمو */
+  g.rect(x-0.09,f(x),0.18,0,{fill:g.pal.green});
+  g.txt(a-0.1,-0.38,'أ',{size:11,color:g.pal.ink2,align:'right',bold:true});
+  g.txt(x,0.78,'س',{size:11,color:g.pal.terra,bold:true});
+  g.txt(4.75,7.1,'د(س)',{size:11,color:g.pal.teal,align:'right',bold:true});
+  g.txt(4.75,6.3,'د(س) المساحة',{size:10.5,color:g.pal.ink2,align:'right'});
+  g.chip(6.4,5.2,'مَ(س) = د(س)',{fill:g.pal.green});
+ }
+}],
+notes:[
+ 'التكامل المحدد بيرجّع <b>رقم</b>، مش دالة. مفيش + ث في النهاية لأنها بتتشال في الطرح.',
+ 'الترتيب مهم: <b>د(ب) − د(أ)</b>. لو عكست تطلع نفس الرقم بالإشارة المعاكسة.',
+ 'لو المنحنى تحت محور السينات، التكامل بيطلع سالب — لأنه مساحة موقّعة. للمساحة الحقيقية خد المطلق.',
+ 'خصائص بتوفر وقت: <i class="isym"></i> من أ إلى أ = ٠، و <i class="isym"></i> من أ إلى ب = −<i class="isym"></i> من ب إلى أ، و <i class="isym"></i> من أ إلى ب + <i class="isym"></i> من ب إلى جـ = <i class="isym"></i> من أ إلى جـ.',
+ 'لو الدالة معرّفة بقطعتين، قسّم التكامل عند النقطة اللي بتتغير عندها.'
+],
+formulas:[
+ ['<span class="int"><s></s><span><b>ب</b><b>أ</b></span></span> د(س) دس = د(ب) − د(أ)','النظرية الأساسية'],
+ ['<span class="fr"><i>د</i><i>دس</i></span> <span class="int"><s></s><span><b>س</b><b>أ</b></span></span> د(ت) دت = د(س)','مشتقة التراكم'],
+ ['<span class="int"><s></s><span><b>أ</b><b>أ</b></span></span> د(س) دس = ٠','خاصية'],
+ ['<span class="int"><s></s><span><b>ب</b><b>أ</b></span></span> = −<span class="int"><s></s><span><b>أ</b><b>ب</b></span></span>','خاصية'],
+ ['<span class="int"><s></s><span><b>ب</b><b>أ</b></span></span> + <span class="int"><s></s><span><b>جـ</b><b>ب</b></span></span> = <span class="int"><s></s><span><b>جـ</b><b>أ</b></span></span>','تقسيم الفترة']
+],
+example:{q:'أوجد <span class="int"><s></s><span><b>٣</b><b>١</b></span></span> (٣س<sup>٢</sup> − ٢س) دس.',
+ steps:[['كامل أول','الدالة الأصلية = س³ − س²'],
+  ['عوّض الحد الأعلى','عند س = ٣: ٢٧ − ٩ = ١٨'],
+  ['عوّض الحد الأدنى','عند س = ١: ١ − ١ = ٠'],
+  ['اطرح','١٨ − ٠ = ١٨']],
+ ans:'الناتج = <b>١٨</b>.'},
+quiz:{q:'<span class="int"><s></s><span><b>٢</b><b>٠</b></span></span> س دس تساوي؟',
+ opts:['١','٢','٤','صفر'],ok:1,
+ fb:'الدالة الأصلية س² ÷ ٢. عند ٢: ٢، عند ٠: ٠. الفرق = ٢. (وهي فعلاً مساحة مثلث قاعدته ٢ وارتفاعه ٢ ÷ ٢ = ٢ ✓)'}
+});
+
+window.CHAPTERS=window.CHAPTERS||[];
+window.CHAPTERS.push({
+id:'d4', no:'٣-٤', sec:'الوحدة الثالثة · التكامل المحدد', short:'مساحات وحجوم',
+title:'تطبيقات: المساحات والحجوم الدورانية',
+sub:'الكتاب ص ١٨٩ · آخر درس في الفرع',
+idea:'المساحة = تجميع شرائح رأسية. والحجم = تجميع أقراص: كل شريحة لما تلف حوالين المحور بتعمل دايرة نصف قطرها ص، فمساحتها π ص².',
+scenes:[
+{
+ id:'d4s1', title:'المساحة الموقّعة', world:{x0:-2.4,x1:2.4,y0:-3.2,y1:3.2}, dur:13,
+ params:[{id:'b',label:'الحد الأعلى ب',min:0.2,max:2,step:0.01,val:1.2,dp:2}],
+ caps:[
+  {t:0,txt:'ص = س³ − ٣س. بين −٢ و ٠ المنحنى فوق المحور، وبين ٠ و ٢ نازل تحته.'},
+  {t:0.3,txt:'التكامل بيفرق: الجزء اللي فوق بيجمع، واللي تحت بيطرح. عشان كده التكامل من −٢ لـ ٢ بيطلع صفر!'},
+  {t:0.55,txt:'لو المطلوب <em>المساحة</em> الحقيقية، نقسم عند القطوع وناخد المطلق لكل جزء.'},
+  {t:0.78,txt:'ولو المطلوب حجم دوران، بنربّع ص — فالإشارة السالبة بتختفي لوحدها.'}
+ ],
+ live:function(p){
+  var b=p.b;
+  var F=function(t){return t*t*t*t/4-1.5*t*t;};
+  var abs=F(0)-F(-2)+Math.abs(F(b)-F(0));
+  return '<i class="isym"></i> من ٠ إلى '+window.N(b,2)+' = '+window.N(F(b)-F(0),2)+'   ·   المساحة الحقيقية = '+window.N(abs,2);
+ },
+ frame:function(g){
+  var f=function(t){return t*t*t-3*t;}, b=g.p.b;
+  g.area(f,-2,0,g.pal.teal,.3);
+  g.area(f,0,b,g.pal.red,.3);
+  g.curve(f,{color:g.pal.ink,w:2.8});
+  g.line(0,0,0,-0.001,{color:g.pal.ink,w:2});
+  g.dot(-2,0,{color:g.pal.ink2,r:4});
+  g.dot(b,0,{color:g.pal.terra,r:5,ring:true});
+  g.txt(-2,-0.3,'−٢',{size:10.5,color:g.pal.ink2,align:'right'});
+  g.txt(b,0.62,'ب',{size:11,color:g.pal.terra,bold:true});
+  g.txt(-1.35,1.4,'موجبة',{size:10.5,color:g.pal.teal,bold:true});
+  g.txt(1.0,-1.15,'سالبة',{size:10.5,color:g.pal.red,bold:true});
+  g.txt(-2.3,2.7,'ص = س³ − ٣س',{size:11,color:g.pal.ink,align:'left'});
+ }
+},
+{
+ id:'d4s2', title:'القرص بيلف', world:{x0:-0.4,x1:5.2,y0:-2.4,y1:2.4}, dur:15, ratio:0.8,
+ params:[{id:'b',label:'الحد الأعلى ب',min:0.5,max:4.6,step:0.01,val:3.4,dp:2}],
+ caps:[
+  {t:0,txt:'المنحنى ص = ٠٫٦ + ٠٫٥س − ٠٫٠٦س² فوق محور السينات. المنطقة تحته بتلف حوالين المحور.'},
+  {t:0.28,txt:'كل شريحة رأسية لما تلف بتعمل <em>قرص</em> نصف قطره ص وسمكه دس. مساحة وشّه = π ص².'},
+  {t:0.55,txt:'نجمع الأقراص: <em>ح = π <i class="isym"></i> ص² دس</em> من أ إلى ب. لاحظ إن ص ات ربعت، فالإشارة مش مؤثرة.'},
+  {t:0.8,txt:'والقرص اللي في النص أجوف لو المنطقة بين منحنيين: ح = π <i class="isym"></i> (ص₁² − ص₂²) دس.'}
+ ],
+ live:function(p){
+  var b=p.b;
+  var f=function(t){return 0.6+0.5*t-0.06*t*t;};
+  var n=200,h=b/n,s=0;
+  for(var i=0;i<n;i++){var t=(i+0.5)*h;s+=f(t)*f(t)*h;}
+  return 'ح = π × '+window.N(s,3)+' = '+window.N(Math.PI*s,2);
+ },
+ frame:function(g){
+  var f=function(t){return 0.6+0.5*t-0.06*t*t;}, b=g.p.b;
+  var ctx=g.ctx, pal=g.pal;
+  var y0=g.Y(0), sy=g.XM.sy, sx=g.XM.sx*0.26;
+  var prog=Math.min(1,g.t*1.3), xc=Math.max(0.12,b*prog);
+  /* ١) غلاف الجسم الصلب: المنحنى وصورته تحت المحور */
+  ctx.save(); ctx.beginPath();
+  for(var i=0;i<=48;i++){ var x1=xc*i/48, r1=f(x1); var PX=g.X(x1), PY=y0-r1*sy; if(i)ctx.lineTo(PX,PY); else ctx.moveTo(PX,PY); }
+  for(var j=48;j>=0;j--){ var x2=xc*j/48, r2=f(x2); ctx.lineTo(g.X(x2), y0+r2*sy); }
+  ctx.closePath();
+  ctx.fillStyle=pal.teal; ctx.globalAlpha=.10; ctx.fill(); ctx.globalAlpha=1;
+  ctx.strokeStyle=pal.teal; ctx.globalAlpha=.5; ctx.lineWidth=2; ctx.stroke(); ctx.globalAlpha=1;
+  ctx.restore();
+  /* ٢) أربع أقراص بس، سميكة وعلى مسافات متساوية */
+  var N=4;
+  for(var k=1;k<=N;k++){
+    var xk=xc*k/N, rk=f(xk);
+    ctx.beginPath(); ctx.ellipse(g.X(xk),y0,rk*sx,rk*sy,0,0,6.2832);
+    ctx.strokeStyle=pal.teal;
+    ctx.globalAlpha=0.4+0.5*(k/N);
+    ctx.lineWidth=2.4+1.6*(k/N);
+    ctx.stroke(); ctx.globalAlpha=1;
+  }
+  g.area(f,0,b,pal.gold,.22);
+  g.curve(f,{color:pal.teal,w:2.4});
+  g.line(0,0,b,0,{color:pal.ink,w:2});
+  var rl=f(xc);
+  ctx.beginPath(); ctx.ellipse(g.X(xc),y0,rl*sx,rl*sy,0,0,6.2832);
+  ctx.strokeStyle=pal.terra; ctx.lineWidth=2.6; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(g.X(xc),y0); ctx.lineTo(g.X(xc),y0-rl*sy);
+  ctx.strokeStyle=pal.gold; ctx.lineWidth=2; ctx.setLineDash([4,3]); ctx.stroke(); ctx.setLineDash([]);
+  g.txt(xc+0.18, rl+0.3, 'ص', {size:11,color:pal.gold,align:'left',bold:true});
+  g.txt(0.12,0.3,'أ',{size:10.5,color:pal.ink2,align:'left'});
+  var _w=g.measure('ح = π',11);
+  g.txt(4.95,2.15,'ح = π',{size:11,color:pal.ink2,align:'right'});
+  g.isign(4.95-_w-0.10,2.15,15,pal.ink2);
+  g.txt(4.95-_w-0.26,2.15,'ص² دس',{size:11,color:pal.ink2,align:'right'});
+ }
+
+}],
+notes:[
+ 'المساحة بين منحنى ومحور السينات: قسّم عند القطوع، وخد المطلق لكل جزء، واجمع.',
+ 'المساحة بين منحنيين: <i class="isym"></i> (الأعلى − الأسفل) دس. لو مش عارف مين أعلى، اطرح والقيمة المطلقة بتحكم.',
+ 'حجم الدوران حول محور السينات: ح = π <i class="isym"></i> ص² دس. نصف القطر هو <b>ص</b> نفسها، مش المسافة لأي حاجة تانية.',
+ 'لو المنطقة بين منحنيين لفّت: ح = π <i class="isym"></i> (ص₁² − ص₂²) دس، الكبير ناقص الصغير.',
+ 'حدود التكامل هي نقط تقاطع المنحنى مع المحور أو مع المنحنى التاني — حلها الأول قبل أي حاجة.'
+],
+formulas:[
+ ['م = <span class="int"><s></s><span><b>ب</b><b>أ</b></span></span> |د(س)| دس','مساحة مطلقة'],
+ ['م = <span class="int"><s></s><span><b>ب</b><b>أ</b></span></span> (د − هـ) دس','بين منحنيين'],
+ ['ح = π <span class="int"><s></s><span><b>ب</b><b>أ</b></span></span> ص<sup>٢</sup> دس','حجم دوران'],
+ ['ح = π <span class="int"><s></s><span><b>ب</b><b>أ</b></span></span> (ص<sub>١</sub><sup>٢</sup> − ص<sub>٢</sub><sup>٢</sup>) دس','قرص أجوف']
+],
+example:{q:'المنطقة المحدودة بـ ص = س<sup>٢</sup> ومحور السينات من س = ٠ إلى س = ٢. أوجد مساحتها وحجم دورانها حول محور السينات.',
+ steps:[['المساحة','م = <i class="isym"></i> من ٠ إلى ٢ س² دس = [س³÷٣] = ٨÷٣'],
+  ['نصف القطر','ص = س²، فـ ص² = س⁴'],
+  ['الحجم','ح = π <i class="isym"></i> من ٠ إلى ٢ س⁴ دس = π [س⁵÷٥]'],
+  ['عوّض','= π (٣٢÷٥ − ٠) = ٣٢π÷٥']],
+ ans:'المساحة = <b>٨÷٣</b> · الحجم = <b>٣٢π÷٥</b> ≈ ٢٠٫١'},
+quiz:{q:'المنطقة تحت ص = √س من ٠ إلى ٤ لفت حول محور السينات. الحجم؟',
+ opts:['٢π','٤π','٨π','١٦π'],ok:2,
+ fb:'ص² = س. ح = π <i class="isym"></i> من ٠ إلى ٤ س دس = π [س²÷٢] = π (٨ − ٠) = ٨π.'}
+});
+
+/* ================= محرّك العرض ================= */
+(function(){
+'use strict';
+var AR='٠١٢٣٤٥٦٧٨٩';
+function N(v,dp){
+  if(v===undefined||v===null||isNaN(v)) return '—';
+  if(dp===undefined) dp=2;
+  var neg=v<0; v=Math.abs(v);
+  var s=v.toFixed(dp);
+  if(s.indexOf('.')>-1) s=s.replace(/0+$/,'').replace(/\.$/,'');
+  if(s==='-0')s='0';
+  var out='';
+  for(var i=0;i<s.length;i++){
+    var c=s[i];
+    if(c==='.') out+='٫';
+    else if(c>='0'&&c<='9') out+=AR[+c];
+    else out+=c;
+  }
+  return (neg?'−':'')+out;
+}
+function nice(span){
+  var raw=span/8, p=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10));
+  var f=Math.round(raw/p*1000)/1000;
+  var m = f<1.5?1 : f<3?2 : f<7?5 : 10;
+  return Math.round(m*p*1e6)/1e6;
+}
+var PAL={};
+function readPal(){
+  var cs=getComputedStyle(document.body);
+  function v(n){return cs.getPropertyValue(n).trim();}
+  PAL={bg:v('--bg2')||'#fffdf7',ink:v('--ink')||'#1f2b30',ink2:v('--ink2')||'#4c5b60',
+       line:v('--line')||'#e3d8c3',gold:v('--gold')||'#c08b2e',goldL:v('--gold-l')||'#f0dfb6',
+       terra:v('--terra')||'#b0521d',teal:v('--teal')||'#1c6a66',tealL:v('--teal-l')||'#d8ebe8',
+       red:v('--red')||'#a3341f',green:v('--green')||'#2f7a46'};
+}
+var FA='"Noto Sans Arabic","Cairo","Segoe UI",Tahoma,sans-serif';
+
+/* ---------- إدارة المشهد ---------- */
+var CH=window.CHAPTERS||[];
+var cur=0, si=0, playing=true, t=0, lastTs=0, dirty=true, visible=true;
+var cv,ctx,dpr=1,W=0,H=0,ratio=0.72;
+var stat=null, statKey='';
+var P={};   /* قيم المتغيرات */
+var perf={on:false,dt:[],fps:0,worst:0,drops:0,n:0,t0:0};
+var hudEl, capEl, liveEl, ctrlEl, tabEl;
+
+function scene(){ return CH[cur].scenes[si]; }
+function params(){ var s=scene(); return (s.params||[]); }
+
+function initParams(){
+  P={};
+  params().forEach(function(p){ P[p.id]=(p.val!==undefined?p.val:(p.min+p.max)/2); });
+}
+function resize(){
+  var host=cv.parentNode, cs=getComputedStyle(host);
+  var w=(host.clientWidth||360)-parseFloat(cs.paddingLeft||0)-parseFloat(cs.paddingRight||0);
+  var r=(scene().ratio||ratio);
+  W=w; H=Math.round(w*r);
+  dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  cv.style.width=W+'px'; cv.style.height=H+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  buildStatic(); dirty=true;
+}
+
+/* ---------- إحداثيات ---------- */
+var XM={x0:-4,x1:4,y0:-3,y1:9,sx:1,sy:1,ox:0,oy:0};
+function setWorld(w){
+  XM.x0=w.x0;XM.x1=w.x1;XM.y0=w.y0;XM.y1=w.y1;
+  var pad=10;
+  var sw=XM.x1-XM.x0, sh=XM.y1-XM.y0;
+  var k=Math.min((W-pad*2)/sw,(H-pad*2)/sh);
+  XM.sx=k; XM.sy=k;
+  XM.ox=(W-sw*k)/2 - XM.x0*k;
+  XM.oy=(H+sh*k)/2 + XM.y0*k;   /* y للأسفل */
+}
+function X(x){ return XM.ox + x*XM.sx; }
+function Y(y){ return XM.oy - y*XM.sy; }
+
+/* ---------- الطبقة الثابتة ---------- */
+function buildStatic(){
+  var s=scene(); setWorld(s.world||{x0:-4,x1:4,y0:-3,y1:9});
+  var off=document.createElement('canvas');
+  off.width=Math.round(W*dpr); off.height=Math.round(H*dpr);
+  var c=off.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0);
+  c.fillStyle=PAL.bg; c.fillRect(0,0,W,H);
+  if(s.plain){ stat=off; return; }
+  var gs=nice(XM.x1-XM.x0);
+  c.lineWidth=1; c.strokeStyle=PAL.line;
+  c.beginPath();
+  var x=Math.ceil(XM.x0/gs)*gs;
+  for(;x<=XM.x1+1e-9;x+=gs){ var px=Math.round(X(x))+.5; c.moveTo(px,0); c.lineTo(px,H); }
+  var y=Math.ceil(XM.y0/gs)*gs;
+  for(;y<=XM.y1+1e-9;y+=gs){ var py=Math.round(Y(y))+.5; c.moveTo(0,py); c.lineTo(W,py); }
+  c.stroke();
+  /* المحاور */
+  c.strokeStyle=PAL.ink; c.lineWidth=1.6; c.beginPath();
+  var ax=Math.round(X(0))+.5, ay=Math.round(Y(0))+.5;
+  if(XM.y0<=0&&XM.y1>=0){ c.moveTo(0,ay); c.lineTo(W,ay); }
+  if(XM.x0<=0&&XM.x1>=0){ c.moveTo(ax,0); c.lineTo(ax,H); }
+  c.stroke();
+  /* الأسهم */
+  c.fillStyle=PAL.ink;
+  if(XM.x0<=0&&XM.x1>=0){ tri(c,ax,H-1,-Math.PI/2,4.5); }
+  if(XM.y0<=0&&XM.y1>=0){ tri(c,W-1,ay,0,4.5); }
+  /* الأرقام */
+  c.fillStyle=PAL.ink2; c.font='11px '+FA; c.textAlign='center'; c.textBaseline='top';
+  var dp=Math.abs(gs)<1?1:0;
+  var sp=gs*XM.sx, sk=1; while(sp*sk<46) sk++;
+  var gx=gs*sk;
+  for(var x2=Math.ceil(XM.x0/gx)*gx;x2<=XM.x1+1e-9;x2+=gx){
+    if(Math.abs(x2)<1e-9) continue;
+    var lx=X(x2); if(lx<14||lx>W-16) continue;
+    if(Math.abs(lx-ax)<16) continue;
+    var ly=(XM.y0<=0&&XM.y1>=0)?Math.min(Math.max(ay+3,3),H-15):H-15;
+    c.fillText(N(x2,dp),lx,ly);
+  }
+  c.textAlign='right'; c.textBaseline='middle'; c.font='11px '+FA;
+  var spy=gs*XM.sy, sky=1; while(spy*sky<26) sky++;
+  var gy=gs*sky, lastPy=-99;
+  for(var y2=Math.ceil(XM.y0/gy)*gy;y2<=XM.y1+1e-9;y2+=gy){
+    if(Math.abs(y2)<1e-9) continue;
+    var py2=Y(y2); if(py2<28||py2>H-8) continue;
+    if(Math.abs(py2-ay)<14) continue;
+    if(Math.abs(py2-lastPy)<17) continue;
+    var px2=(XM.x0<=0&&XM.x1>=0)?Math.max(ax-6,26):W-4;
+    c.fillText(N(y2,dp),px2,py2); lastPy=py2;
+  }
+  /* اسم المحورين */
+  c.fillStyle=PAL.ink2; c.font='700 13px '+FA; c.textAlign='center'; c.textBaseline='middle';
+  if(XM.y0<=0&&XM.y1>=0) c.fillText('س',W-11,Math.min(Math.max(ay-11,11),H-11));
+  if(XM.x0<=0&&XM.x1>=0) c.fillText('ص',Math.min(Math.max(ax+13,13),W-13),12);
+  if(window.__dbg){var _yx=(XM.y0<=0&&XM.y1>=0)?Math.min(Math.max(ay-11,11),H-11):null,_y2=(XM.x0<=0&&XM.x1>=0)?12:null;
+    if(_yx!==null)(window.__boxes=window.__boxes||[]).push({t:'ax',s:'AXNAME-س',box:[W-18,_yx-8,W-4,_yx+8]});
+    if(_y2!==null)(window.__boxes=window.__boxes||[]).push({t:'ax',s:'AXNAME-ص',box:[Math.min(Math.max(ax+13,13),W-13)-5,4,Math.min(Math.max(ax+13,13),W-13)+7,20]});}
+  stat=off; statKey=s.id||'';
+}
+function tri(c,x,y,a,s){
+  c.save();c.translate(x,y);c.rotate(a);
+  c.beginPath();c.moveTo(0,0);c.lineTo(-s*1.6,-s);c.lineTo(-s*1.6,s);c.closePath();c.fill();c.restore();
+}
+
+/* ---------- أدوات الرسم ---------- */
+function G(){
+  var s=scene();
+  var g={ctx:ctx,W:W,H:H,t:t,p:P,dpr:dpr,
+    X:X,Y:Y,XM:XM,N:N,pal:PAL,fa:FA,
+    clear:function(){ctx.clearRect(0,0,W,H);if(stat)ctx.drawImage(stat,0,0,W,H);},
+    /* منحنى */
+    curve:function(fn,o){
+      o=o||{}; var step=Math.max(0.008,(o.dash?2.6:1.6)/XM.sx);
+      ctx.save(); ctx.beginPath();
+      ctx.lineWidth=o.w||2.4; ctx.strokeStyle=o.color||PAL.teal;
+      if(o.dash)ctx.setLineDash(o.dash);
+      var started=false, prevY=null;
+      for(var x=XM.x0;x<=XM.x1+step;x+=step){
+        var y=fn(x); if(y===null||!isFinite(y)){started=false;prevY=null;continue;}
+        if(y>XM.y1+(XM.y1-XM.y0)||y<XM.y0-(XM.y1-XM.y0)){started=false;prevY=null;continue;}
+        if(prevY!==null&&Math.abs(y-prevY)*XM.sy>H*0.9){started=false;}
+        prevY=y;
+        if(window.__dbg)(window.__cpts=window.__cpts||[]).push(X(x),Y(y));
+        if(!started){ctx.moveTo(X(x),Y(y));started=true;} else ctx.lineTo(X(x),Y(y));
+      }
+      ctx.stroke(); ctx.restore();
+    },
+    /* مساحة تحت المنحنى */
+    area:function(fn,a,b,color,alpha){
+      ctx.save(); ctx.beginPath(); ctx.moveTo(X(a),Y(0));
+      var n=Math.max(2,Math.ceil((b-a)*XM.sx/4.5)), step=(b-a)/n;
+      for(var i=0;i<=n;i++){var x=a+i*step;ctx.lineTo(X(x),Y(fn(x)));}
+      ctx.lineTo(X(b),Y(0)); ctx.closePath();
+      ctx.globalAlpha=alpha===undefined?.28:alpha; ctx.fillStyle=color||PAL.teal;
+      ctx.fill(); ctx.restore();
+    },
+    line:function(x1,y1,x2,y2,o){
+      o=o||{}; ctx.save(); ctx.beginPath();
+      ctx.strokeStyle=o.color||PAL.ink; ctx.lineWidth=o.w||1.6;
+      if(o.dash)ctx.setLineDash(o.dash);
+      ctx.moveTo(X(x1),Y(y1)); ctx.lineTo(X(x2),Y(y2)); ctx.stroke(); ctx.restore();
+    },
+    seg:function(px1,py1,px2,py2,o){
+      o=o||{}; ctx.save(); ctx.beginPath();
+      ctx.strokeStyle=o.color||PAL.ink; ctx.lineWidth=o.w||1.6;
+      if(o.dash)ctx.setLineDash(o.dash);
+      ctx.moveTo(px1,py1); ctx.lineTo(px2,py2); ctx.stroke(); ctx.restore();
+    },
+    dot:function(x,y,o){
+      o=o||{}; var r=o.r||5;
+      ctx.save(); ctx.beginPath();
+      if(o.hollow){ctx.fillStyle=PAL.bg;ctx.strokeStyle=o.color||PAL.terra;ctx.lineWidth=2;
+        ctx.arc(X(x),Y(y),r,0,6.2832);ctx.fill();ctx.stroke();}
+      else{ctx.fillStyle=o.color||PAL.terra;ctx.arc(X(x),Y(y),r,0,6.2832);ctx.fill();
+        if(o.ring){ctx.strokeStyle=PAL.bg;ctx.lineWidth=2;ctx.stroke();}}
+      ctx.restore();
+    },
+    rect:function(x,y,w,h,o){
+      o=o||{}; ctx.save();
+      if(o.fill){ctx.fillStyle=o.fill;ctx.globalAlpha=o.alpha===undefined?1:o.alpha;
+        ctx.fillRect(X(x),Y(y+h),w*XM.sx,h*XM.sy);}
+      if(o.stroke){ctx.strokeStyle=o.stroke;ctx.lineWidth=o.w||1.2;ctx.strokeRect(X(x),Y(y+h),w*XM.sx,h*XM.sy);}
+      ctx.restore();
+    },
+    txt:function(x,y,s,o){
+      o=o||{}; ctx.save();
+      var px=(o.px?x:X(x)), py=(o.py?y:Y(y));
+      ctx.font=(o.bold?'700 ':'')+(o.size||12.5)+'px '+FA;
+      ctx.fillStyle=o.color||PAL.ink;
+      ctx.textAlign=o.align||'center'; ctx.textBaseline=o.base||'middle';
+      if(o.bg){
+        var m=ctx.measureText(s), wd=m.width+8, ht=(o.size||12.5)+6;
+        var bx=px-wd/2, by=py-ht/2;
+        if(o.align==='right')bx=px-wd; if(o.align==='left')bx=px;
+        ctx.fillStyle=o.bg; roundRect(ctx,bx,by,wd,ht,5); ctx.fill();
+        ctx.fillStyle=o.color||PAL.ink;
+      }
+      if(window.__dbg){var _w=ctx.measureText(s).width,_a=o.align||'center',_z=o.size||12.5;
+        var _bx=_a==='right'?px-_w:_a==='left'?px:px-_w/2;
+        (window.__boxes=window.__boxes||[]).push({t:'txt',s:s,box:[_bx,py-_z*0.62,_bx+_w,py+_z*0.42]});}
+      ctx.fillText(s,px,py); ctx.restore();
+    },
+    chip:function(x,y,s,o){
+      o=o||{}; ctx.save();
+      var px=X(x), py=Y(y);
+      ctx.font='700 12px '+FA;
+      var m=ctx.measureText(s), wd=m.width+12, ht=21;
+      ctx.fillStyle=o.fill||PAL.ink; ctx.globalAlpha=o.alpha===undefined?.92:o.alpha;
+      roundRect(ctx,px-wd/2,py-ht/2,wd,ht,7); ctx.fill();
+      if(window.__dbg)(window.__boxes=window.__boxes||[]).push({t:'chip',s:s,box:[px-wd/2,py-ht/2,px+wd/2,py+ht/2]});
+      ctx.globalAlpha=1; ctx.fillStyle=o.color||'#fff'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText(s,px,py+.5); ctx.restore();
+    },
+    measure:function(str,size){ctx.save();ctx.font=(size||11)+'px '+FA;var w=ctx.measureText(str).width;ctx.restore();return w/XM.sx;},
+    isign:function(x,y,h,color){
+      var px=X(x),py=Y(y); h=h||16;
+      ctx.save(); ctx.strokeStyle=color||PAL.ink2; ctx.lineWidth=Math.max(1.4,h*0.1); ctx.lineCap='round';
+      ctx.beginPath();
+      ctx.moveTo(px+h*0.30, py-h*0.46);
+      ctx.bezierCurveTo(px-h*0.02, py-h*0.60, px-h*0.10, py-h*0.12, px-h*0.05, py+h*0.14);
+      ctx.bezierCurveTo(px-h*0.01, py+h*0.44, px+h*0.04, py+h*0.52, px+h*0.26, py+h*0.46);
+      ctx.stroke(); ctx.restore();
+    },
+    arrow:function(x1,y1,x2,y2,o){
+      o=o||{}; var a=X(x1),b=Y(y1),c2=X(x2),d=Y(y2);
+      ctx.save(); ctx.strokeStyle=o.color||PAL.ink; ctx.fillStyle=o.color||PAL.ink;
+      ctx.lineWidth=o.w||2; ctx.beginPath(); ctx.moveTo(a,b); ctx.lineTo(c2,d); ctx.stroke();
+      var ang=Math.atan2(d-b,c2-a); ctx.translate(c2,d); ctx.rotate(ang);
+      ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(-7,-4); ctx.lineTo(-7,4); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    },
+    /* منحنى بمعامل */
+    grad:function(x0,x1,c0,c1){var gr=ctx.createLinearGradient(X(x0),0,X(x1),0);gr.addColorStop(0,c0);gr.addColorStop(1,c1);return gr;},
+    save:function(){ctx.save();}, restore:function(){ctx.restore();},
+    clipBox:function(x0,y0,x1,y1){ctx.save();ctx.beginPath();ctx.rect(X(x0),Y(y1),(x1-x0)*XM.sx,(y1-y0)*XM.sy);ctx.clip();}
+  };
+  return g;
+}
+function roundRect(c,x,y,w,h,r){
+  c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);
+  c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();
+}
+
+/* ---------- حلقة الرسم ---------- */
+function loop(ts){
+  if(!lastTs) lastTs=ts;
+  var dt=Math.min(0.06,(ts-lastTs)/1000); lastTs=ts;
+  if(perf.on) sample(dt);
+  if(playing&&visible){ t+=dt/(scene().dur||9); if(t>=1)t-=Math.floor(t); dirty=true; }
+  if(dirty){ draw(ts); dirty=false; }
+  requestAnimationFrame(loop);
+}
+function draw(ts){
+  var s=scene();
+  if(!stat && !s.plain) return;
+  var g=G();
+  ctx.clearRect(0,0,W,H);
+  if(s.plain){ ctx.fillStyle=PAL.bg; ctx.fillRect(0,0,W,H); }
+  else { ctx.drawImage(stat,0,0,W,H); }
+  try{ s.frame(g); }catch(e){ if(window.console)console.log('scene err',s.id,e); }
+  if(s.caps) updateCap(s.caps);
+  ts=ts||0;
+  if(s.live){
+    var lv=s.live(P,t);
+    if(lv!==lastLive && (ts-lastLiveT>120)){ setLive(lv); lastLive=lv; lastLiveT=ts; }
+  }
+}
+var lastCap='',lastLive='',lastLiveT=0;
+function setLive(v){
+  if(!liveEl) return;
+  if((v||'')!==liveEl.innerHTML) liveEl.innerHTML=v||'';
+  if(liveEl.parentNode) liveEl.parentNode.style.display=(v?'flex':'none');
+}
+function updateCap(caps){
+  var txt='', best=-1;
+  for(var i=0;i<caps.length;i++){ if(t>=caps[i].t-1e-6&&caps[i].t>best){best=caps[i].t;txt=caps[i].txt;} }
+  if(txt!==lastCap){ capEl.innerHTML=txt; lastCap=txt; }
+}
+function sample(dt){
+  perf.dt.push(dt); if(perf.dt.length>90) perf.dt.shift();
+  var sum=0,worst=0,dr=0;
+  for(var i=0;i<perf.dt.length;i++){sum+=perf.dt[i]; if(perf.dt[i]>worst)worst=perf.dt[i]; if(perf.dt[i]>0.025)dr++;}
+  perf.fps=perf.dt.length/(sum||1); perf.worst=worst*1000; perf.drops=dr;
+  if(hudEl&&perf.on) hudEl.textContent='fps  '+perf.fps.toFixed(1)+'\nworst '+perf.worst.toFixed(0)+'ms\ndrops '+perf.drops+'/'+perf.dt.length;
+}
+
+/* ---------- الواجهة ---------- */
+function buildRail(){
+  var r=document.getElementById('rail'); r.innerHTML='';
+  var secs=[], map={};
+  CH.forEach(function(c,i){
+    if(!map[c.sec]){ map[c.sec]=[]; secs.push(c.sec); }
+    map[c.sec].push(i);
+  });
+  var rowU=document.createElement('div'); rowU.className='railrow railunits';
+  secs.forEach(function(sec){
+    var b=document.createElement('button'); b.type='button';
+    b.className='chip unit'+(CH[cur].sec===sec?' on':'');
+    var ord={'الأولى':'١','الثانية':'٢','الثالثة':'٣'};
+    var nm='الأساسيات';
+    if(sec.indexOf('الوحدة')===0){
+      var w=sec.split('·')[0].replace('الوحدة','').trim();
+      nm='وحدة '+(ord[w]||w);
+    }
+    b.textContent=nm;
+    b.onclick=function(){ go(map[sec][0]); };
+    rowU.appendChild(b);
+  });
+  var rowL=document.createElement('div'); rowL.className='railrow railsteps';
+  (map[CH[cur].sec]||[]).forEach(function(i){
+    var c=CH[i];
+    var b=document.createElement('button');
+    b.className='chip'+(i===cur?' on':''); b.type='button';
+    b.innerHTML='<b>'+c.no+'</b>'+c.short;
+    b.onclick=function(){ go(i); };
+    rowL.appendChild(b);
+  });
+  r.appendChild(rowU); r.appendChild(rowL);
+}
+function buildTabs(){
+  var s=CH[cur]; tabEl.innerHTML='';
+  if(!s.scenes||s.scenes.length<2){ tabEl.style.display='none'; return; }
+  tabEl.style.display='flex';
+  s.scenes.forEach(function(sc,i){
+    var b=document.createElement('button'); b.type='button';
+    b.className='stab'+(i===si?' on':''); b.textContent=sc.title||('مشهد '+(i+1));
+    b.onclick=function(){ si=i; startScene(); };
+    tabEl.appendChild(b);
+  });
+}
+function buildCtrls(){
+  ctrlEl.innerHTML='';
+  var bar=document.createElement('div'); bar.className='cbar';
+  var pb=document.createElement('button');
+  pb.className='play'; pb.type='button'; pb.setAttribute('aria-label','تشغيل');
+  pb.innerHTML=playing?'❚❚':'▶';
+  pb.onclick=function(){ playing=!playing; pb.innerHTML=playing?'❚❚':'▶'; dirty=true; };
+  bar.appendChild(pb);
+  var tb=document.createElement('button'); tb.className='tog'; tb.type='button'; tb.textContent='إعادة';
+  tb.onclick=function(){ t=0; dirty=true; if(!playing){playing=true;pb.innerHTML='❚❚';} };
+  bar.appendChild(tb);
+  ctrlEl.appendChild(bar);
+  var sl=document.createElement('div'); sl.className='csliders';
+  params().forEach(function(p){
+    var row=document.createElement('div'); row.className='slab';
+    var nm=document.createElement('span'); nm.className='nm'; nm.textContent=p.label;
+    var vl=document.createElement('span'); vl.className='vl';
+    var inp=document.createElement('input'); inp.type='range';
+    inp.min=p.min; inp.max=p.max; inp.step=p.step||0.01; inp.value=P[p.id];
+    function show(){ vl.textContent=(p.fmt?p.fmt(P[p.id]):N(P[p.id],p.dp===undefined?2:p.dp))+(p.unit||''); }
+    show();
+    inp.oninput=function(){ P[p.id]=parseFloat(inp.value); show(); dirty=true; };
+    row.appendChild(nm); row.appendChild(inp); row.appendChild(vl);
+    sl.appendChild(row);
+  });
+  ctrlEl.appendChild(sl);
+}
+function startScene(){
+  initParams(); resize(); buildTabs(); buildCtrls(); t=0; dirty=true; lastCap=''; capEl.innerHTML='';
+  var stl=document.getElementById('stitle'); if(stl) stl.textContent=(scene().title||'مشهد متحرك');
+  var sc0=scene(); lastLive=''; setLive(sc0.live?sc0.live(P,0):'');
+  var lg=document.getElementById('leg');
+  if(lg){ var L=sc0.legend||[];
+    if(L.length){ lg.innerHTML=L.map(function(o){return '<span><i style="background:'+(PAL[o.c]||o.c)+'"></i>'+o.t+'</span>';}).join(''); lg.classList.add('on'); }
+    else { lg.innerHTML=''; lg.classList.remove('on'); } }
+}
+function go(i){
+  cur=Math.max(0,Math.min(CH.length-1,i)); si=0;
+  render(); startScene(); window.scrollTo({top:0,behavior:'smooth'});
+  try{localStorage.setItem('m3sec',String(cur));}catch(e){}
+}
+
+/* ---------- بناء صفحة الدرس ---------- */
+function render(){
+  var c=CH[cur];
+  var host=document.getElementById('view');
+  var html='';
+  html+='<div class="lhead"><div class="kicker">'+c.sec+' · الدرس '+(c.no)+'</div>';
+  html+='<h1>'+c.title+'</h1>';
+  html+='<div class="lmeta">'+c.sub+'</div>';
+  if(c.idea) html+='<div class="idea"><b>الفكرة: </b>'+c.idea+'</div>';
+  html+='</div>';
+  /* stage */
+  html+='<div class="stagewrap">';
+  html+='<div class="stagetop"><span class="dot"></span><span id="stitle">'+ (c.scenes[0].title||'مشهد متحرك') +'</span></div>';
+  html+='<div class="cvbox"><canvas id="cv"></canvas></div>';
+  html+='<div class="cvlegend" id="leg"></div>';
+  html+='<div class="livebar"><span class="lbl">القراءة الحية</span><span class="lv" id="live"></span></div>';
+  html+='<div class="cap" id="cap"></div>';
+  html+='<div class="ctrls" id="ctrls"></div>';
+  html+='<div class="scenetabs" id="stabs"></div></div>';
+  /* notes */
+  if(c.notes&&c.notes.length){
+    html+='<div class="card"><h2><i>١</i>إيه اللي بيحصل بالظبط</h2><ol class="steps">';
+    c.notes.forEach(function(n){ html+='<li>'+n+'</li>'; });
+    html+='</ol></div>';
+  }
+  /* formulas */
+  if(c.formulas&&c.formulas.length){
+    html+='<div class="card"><h2><i>٢</i>الرموز اللي تتحفظ</h2><div class="flist">';
+    c.formulas.forEach(function(f){
+      html+='<div class="frow"><div class="fx eq">'+f[0]+'</div><div class="why">'+f[1]+'</div></div>';
+    });
+    html+='</div></div>';
+  }
+  /* example */
+  if(c.example){
+    var e=c.example;
+    html+='<div class="ex"><div class="q"><span>مثال محلول.</span> '+e.q+'</div><div class="sol">';
+    e.steps.forEach(function(s){ html+='<p><b>'+s[0]+'</b><span class="eq">'+s[1]+'</span></p>'; });
+    html+='</div>';
+    if(e.ans) html+='<div class="ans">'+e.ans+'</div>';
+    html+='</div>';
+  }
+  /* quiz */
+  if(c.quiz){
+    var q=c.quiz;
+    html+='<div class="quiz"><div class="q">'+q.q+'</div><div class="opts" id="opts">';
+    q.opts.forEach(function(o,i){
+      html+='<button class="opt" type="button" data-i="'+i+'"><span class="k">'+N(i+1,0)+'</span><span>'+o+'</span></button>';
+    });
+    html+='</div><div class="qfb" id="qfb"></div></div>';
+  }
+  host.innerHTML=html;
+  /* refs */
+  cv=document.getElementById('cv'); ctx=cv.getContext('2d',{alpha:false});
+  capEl=document.getElementById('cap'); liveEl=document.getElementById('live');
+  ctrlEl=document.getElementById('ctrls'); tabEl=document.getElementById('stabs');
+  /* quiz wiring */
+  var qb=document.getElementById('opts');
+  if(qb&&c.quiz){
+    qb.addEventListener('click',function(ev){
+      var b=ev.target.closest('.opt'); if(!b) return;
+      var i=+b.dataset.i;
+      Array.prototype.forEach.call(qb.children,function(x,j){
+        x.classList.remove('ok','no');
+        if(j===c.quiz.ok)x.classList.add('ok');
+        else if(j===i)x.classList.add('no');
+      });
+      var fb=document.getElementById('qfb');
+      fb.className='qfb show'; fb.innerHTML=c.quiz.fb||'';
+    });
+  }
+  buildRail();
+  var pd=document.getElementById('pdot'); if(pd) pd.textContent=N(cur+1,0)+' من '+N(CH.length,0);
+  var pv=document.getElementById('bprev'), nx=document.getElementById('bnext');
+  if(pv) pv.disabled=(cur===0); if(nx) nx.disabled=(cur===CH.length-1);
+}
+
+/* ---------- إقلاع ---------- */
+function boot(){
+  readPal();
+  hudEl=document.getElementById('hud');
+  var saved=0; try{saved=parseInt(localStorage.getItem('m3sec')||'0',10)||0;}catch(e){}
+  cur=Math.max(0,Math.min(CH.length-1,saved));
+  render(); startScene();
+  /* أزرار */
+  function on(id,fn){ var el=document.getElementById(id); if(el) el.onclick=fn; }
+  on('bprev',function(){ if(cur>0)go(cur-1); });
+  on('bnext',function(){ if(cur<CH.length-1)go(cur+1); });
+  on('bdark',function(){
+    document.body.classList.toggle('dark'); readPal(); buildStatic(); dirty=true;
+  });
+  on('bhud',function(){
+    perf.on=!perf.on; hudEl.classList.toggle('on',perf.on);
+    this.classList.toggle('on',perf.on); perf.dt=[];
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft')go(cur+1); if(e.key==='ArrowRight')go(cur-1);
+  });
+  var pd=document.getElementById('pdot'); if(pd) pd.textContent=N(cur+1,0)+' من '+N(CH.length,0);
+  window.addEventListener('resize',function(){ resize(); dirty=true; });
+  document.addEventListener('visibilitychange',function(){ visible=!document.hidden; lastTs=0; });
+  /* سحب على الرسم */
+  var drag=false;
+  cv.addEventListener('pointerdown',function(e){
+    var s=scene(); if(!s.drag) return; drag=true; cv.setPointerCapture(e.pointerId); s.drag(P,e,{X:X,Y:Y,W:W,H:H,XM:XM}); dirty=true;
+    if(s.caps){} 
+  });
+  cv.addEventListener('pointermove',function(e){
+    if(!drag) return; var s=scene(); if(s.drag) s.drag(P,e,{X:X,Y:Y,W:W,H:H,XM:XM});
+    var inp=ctrlEl.querySelector('input[type=range]'); 
+    dirty=true;
+  });
+  cv.addEventListener('pointerup',function(){ drag=false; });
+  requestAnimationFrame(loop);
+  document.body.classList.add('ready');
+}
+window.N=N;
+window.__app={
+  go:function(i){go(i);},
+  chapter:function(){return CH[cur].id;},
+  chapters:function(){return CH.map(function(c){return {id:c.id,title:c.title};});},
+  count:function(){return CH.length;},
+  scene:function(i){si=i||0;startScene();},
+  play:function(v){playing=v;dirty=true;var b=document.querySelector('.play');if(b)b.innerHTML=playing?'❚❚':'▶';},
+  bench:function(sec){
+    sec=sec||3000;
+    var t0=performance.now(), frames=0, dts=[], last=t0, long=0;
+    return new Promise(function(res){
+      function f(ts){
+        var d=ts-last; last=ts; frames++; if(frames>6){dts.push(d); if(d>25)long++;}
+        if(ts-t0<sec){requestAnimationFrame(f);}
+        else{
+          dts.sort(function(a,b){return a-b;});
+          var p95=dts[Math.floor(dts.length*.95)]||0;
+          res({frames:frames,ms:Math.round(performance.now()-t0),fps:+(frames/((performance.now()-t0)/1000)).toFixed(1),
+               p95:+p95.toFixed(1),long:long,total:dts.length,chapter:CH[cur].id});
+        }
+      }
+      requestAnimationFrame(f);
+    });
+  },
+  perf:function(){return {fps:+perf.fps.toFixed(1),worst:+perf.worst.toFixed(1),drops:perf.drops};},
+  xm:function(){return {x0:XM.x0,x1:XM.x1,y0:XM.y0,y1:XM.y1,sx:+XM.sx.toFixed(2),sy:+XM.sy.toFixed(2),W:W,H:H,axp:X(0),ayp:Y(0)};},
+  seek:function(v){ playing=false; t=v; dirty=true; draw(performance.now()); return scene().id; },
+};
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+
+</script>
+</body>
+</html>
